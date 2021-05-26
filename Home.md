@@ -1,6 +1,6 @@
 Welcome to the cloud-computing-for-microbial-ecology wiki!
 
-These are the programs currently shortlisted:
+These are the programs currently shortlisted to run on the image:
 
 ### alignment
 
@@ -24,85 +24,85 @@ These are the programs currently shortlisted:
 
 ### annotate
 
-* prodigal 2.6.3
-* aragorn 1.2.41
-* prokka 1.14.5
-* metaerg 1.2.3
-* prothint 2.6.0
+* [prodigal](https://github.com/hyattpd/Prodigal) 2.6.3
+* [aragorn](https://www.ansikte.se/ARAGORN/Downloads/) 1.2.41
+* [prokka](https://github.com/tseemann/prokka) 1.14.5
+* [metaerg](https://github.com/xiaoli-dong/metaerg) 1.2.3
+* [prothint](https://github.com/gatech-genemark/ProtHint) 2.6.0
 
 ### assembly
 
-* megahit 1.2.9
-* spades 3.15.2
-* idba 1.1.3
-* crass 1.0.1
+* [megahit](https://github.com/voutcn/megahit) 1.2.9
+* [spades](https://github.com/ablab/spades#sec2.1) 3.15.2
+* [idba](https://github.com/loneknightpy/idba) 1.1.3
+* [crass](https://github.com/ctSkennerton/crass) 1.0.1
 
 ### binning
 
-* maxbin 2.2.7
-* fraggenescan 1.31
-* metabat 2.12.1
-* concoct 1.1.0
-* vamb 3.0.2
-* dastool 1.1.2
-* eukrep 0.6.6
-* virsorter 2.2.2
+* [maxbin](https://sourceforge.net/projects/maxbin2/) 2.2.7
+* [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download) 1.31
+* [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/) 2.12.1
+* [concoct](https://github.com/BinPro/CONCOCT) 1.1.0
+* [vamb](https://github.com/RasmussenLab/vamb) 3.0.2
+* [dastool](https://github.com/cmks/DAS_Tool) 1.1.2
+* [eukrep](https://github.com/patrickwest/EukRep) 0.6.6
+* [virsorter](https://github.com/jiarong/VirSorter2) 2.2.2
 
 ### fastq
 
-* fastqc 0.11.9
-* sratoolkit 2.11.0
+* [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) 0.11.9
+* [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software) 2.11.0
 
 ### map
 
-* bbmap 38.9
-* bowtie 1.3.0
-* bowtie2 2.4.2
-* samtools 1.12
-* bcftools 1.212
+* [bbmap](https://sourceforge.net/projects/bbmap/) 38.9
+* [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/) 1.3.0
+* [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) 2.4.2
+* [samtools](https://www.htslib.org/download/) 1.12
+* [bcftools](https://www.htslib.org/download/) 1.212
 
 ### nanopore
 
 * guppy 4.5.4
-* flye 2.8.3
+* [flye](https://github.com/fenderglass/Flye/) 2.8.3
 
 ### repeats
 
-* tandem repeat finder 4.0.9
-* repeatscout 1.0.6
-* genometools 1.6.1
-* minced 0.4.2
-* repeatmasker 4.1.2
-* recon 1.08
-* repeatmodeler 2.02a
+* [tandem repeat finder](http://tandem.bu.edu/trf/trf.html) 4.0.9
+* [repeatscout](https://github.com/mmcco/RepeatScout) 1.0.6
+* [genometools](http://genometools.org/pub/) 1.6.1
+* [minced](https://github.com/ctSkennerton/minced) 0.4.2
+* [repeatmasker](http://www.repeatmasker.org/RepeatMasker/) 4.1.2
+* [recon](http://www.repeatmasker.org/RepeatModeler/) 1.08
+* [repeatmodeler](http://www.repeatmasker.org/RepeatModeler/) 2.02a
 
 ### ribosomal
 
-* phyloflash 3.4
-* rrnafinder 1.1.0
-* vsearch 2.17.0
-* uchime 4.2.40
-* dada2 1.18
-* mothur 1.45.2
-* metaamp 2
+* [phyloflash](https://github.com/HRGV/phyloFlash/releases) 3.4
+* [rrnafinder](https://github.com/xiaoli-dong/rRNAFinder) 1.1.0
+* [vsearch](https://github.com/torognes/vsearch) 2.17.0
+* [uchime](https://drive5.com/uchime/uchime_download.html) 4.2.40
+* [dada2](https://benjjneb.github.io/dada2/index.html) 1.18
+* [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2) 1.45.2
+* [metaamp](https://github.com/xiaoli-dong/metaamp) 2
 
 ### search
 
-* ncbi blast 2.11.0
-* diamond 2.0.9
-* hmmer 3.3.2
-* usearch 11.0.667
+* [ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) 2.11.0
+* [diamond](https://github.com/bbuchfink/diamond) 2.0.9
+* [hmmer](http://hmmer.org/download.html) 3.3.2
+* [usearch](https://drive5.com/usearch/download.html) 11.0.667
 
 ### trees
 
-* pplacer 1.1.a19
-* fasttree 2.1.11 SSE3, OpenMP
-* raxml 8.2.12
+* [pplacer](https://github.com/matsen/pplacer) 1.1.a19
+* [fasttree](https://microbesonline.org/fasttree/#Install) 2.1.11 SSE3, OpenMP
+* [raxml](https://github.com/stamatak/standard-RAxML) 8.2.12
 
 ### utilities
 
-* pullseq 1.0.2
-* bedtools 2.30.0
-* mcl 14.137.1
-* cdhit 4.8.1
+* [pullseq](https://github.com/bcthomas/pullseq) 1.0.2
+* [bedtools](https://github.com/arq5x/bedtools2) 2.30.0
+* [mcl](https://aur.archlinux.org/packages/mcl/) 14.137.1
+* [cdhit](https://github.com/weizhongli/cdhit) 4.8.1
 
