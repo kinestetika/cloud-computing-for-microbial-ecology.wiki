@@ -29,6 +29,7 @@ Images are based on an [arch linux](http://www.archlinux.org) distribution. They
 * [prokka](https://github.com/tseemann/prokka) 1.14.5
 * [metaerg](https://github.com/xiaoli-dong/metaerg) 1.2.3
 * [prothint](https://github.com/gatech-genemark/ProtHint) 2.6.0
+* [antismash](https://docs.antismash.secondarymetabolites.org/install/) 5.1.1
 
 ### assembly
 
