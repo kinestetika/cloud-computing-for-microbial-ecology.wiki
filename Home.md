@@ -4,23 +4,23 @@ These are the programs currently shortlisted:
 
 ### alignment
 
-* muscle 3.8.31
-* mafft 7.475
-* clustalo 1.2.4
-* gblocks 0.91b
+* [muscle](https://www.drive5.com/muscle/downloads.htm) 3.8.31
+* [mafft](https://mafft.cbrc.jp/alignment/software/) 7.475
+* [clustalo](http://www.clustal.org/omega/) 1.2.4
+* [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html) 0.91b
 
 ### analysis
 
-* checkm 4.9.2
-* gtdbtk 1.5
-* fastani 1.32
-* anicalculator 0.3
-* mash 2.3
-* mummer 4.0.0
-* irep 1.10
-* drep 3.2
-* instrain 1.3.1
-* minpath 1.5
+* [checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm) 4.9.2
+* [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html) 1.5
+* [fastani](https://github.com/ParBLiSS/FastANI) 1.32
+* [anicalculator](https://ani.jgi.doe.gov/html/anicalculator.php) 0.3
+* [mash](https://github.com/marbl/Mash) 2.3
+* [mummer](https://github.com/mummer4/mummer) 4.0.0
+* [irep](https://github.com/christophertbrown/iRep) 1.10
+* [drep](https://drep.readthedocs.io/en/latest/installation.html) 3.2
+* [instrain](https://github.com/MrOlm/instrain) 1.3.1
+* [minpath](https://github.com/mgtools/MinPath) 1.5
 
 ### annotate
 
