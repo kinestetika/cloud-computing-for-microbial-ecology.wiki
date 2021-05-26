@@ -25,6 +25,7 @@ Images are based on an [arch linux](http://www.archlinux.org) distribution. They
 ### annotate
 
 * [prodigal](https://github.com/hyattpd/Prodigal) 2.6.3
+* [glimmerhmm](https://ccb.jhu.edu/software/glimmerhmm/) 3.0.4 
 * [aragorn](https://www.ansikte.se/ARAGORN/Downloads/) 1.2.41
 * [prokka](https://github.com/tseemann/prokka) 1.14.5
 * [metaerg](https://github.com/xiaoli-dong/metaerg) 1.2.3
