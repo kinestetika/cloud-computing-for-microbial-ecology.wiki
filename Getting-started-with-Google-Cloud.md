@@ -16,7 +16,7 @@ One nice thing about **gcloud** is that you receive $300 of credits to get start
 
 `>gcloud compute project-info add-metadata --metadata enable-oslogin=TRUE`
 
-`>gcloud compute instances add-iam-policy-binding k-strategy --member=user:YOUR_GCLOUD_USERNAME –role=roles/compute.osAdminLogin`
+`>gcloud compute instances add-iam-policy-binding k-strategy --member=user:MY_GCLOUD_USERNAME –role=roles/compute.osAdminLogin`
 
 `>gcloud compute os-login ssh-keys add --key-file=~/.ssh/google_cloud.pub`
 
@@ -36,8 +36,11 @@ Next, it specifies the size and type of the hard disk used. The arch linux image
 
 Finally, we tag this *compute instance* as `webserver`, which tells your project's firewall that it should allow HTTP traffic to it, as explained above.
 
-After the server is completed, **gcloud** will tell you the public IP address of your server, which you will need to login with ssh.  
+After the server is completed, **gcloud** will tell you the external IP address of your server, which you will need to login with ssh.  
 
 8. Log into your server using ssh:
 
-`ssh -i ~/.ssh/google_cloud -o UserKnownHostsFile=/dev/null kinestetika_gmail_com@PUBLIC-IP_ADDRESS`
+`ssh -i ~/.ssh/google_cloud -o UserKnownHostsFile=/dev/null MY_GCLOUD_USER_ID@EXTERNAL_IP_ADDRESS`
+
+The `-i` option points to the file with your private ssh key. The `-o` option bypasses the user known hosts file, avoiding your ssh program to panick because of the way **gcloud** recycles IP addresses. MY_GCLOUD_USER_ID is different from your gcloud user name. For example, when your **gcloud** username is "myname@gmail.com", you should use "myname_gmail_com" here.
+
