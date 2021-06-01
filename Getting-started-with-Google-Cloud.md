@@ -45,25 +45,28 @@ After the server is completed, **gcloud** will tell you the external IP address 
 
 The `-i` option points to the file with your private ssh key. The `-o` option bypasses the user known hosts file, avoiding your ssh program to panic because of the way **gcloud** recycles IP addresses. MY_GCLOUD_USER_ID is different from your gcloud user name. For example, when your **gcloud** username is "myname@gmail.com", you should use "myname_gmail_com" here.
 
-9. **Update the system**. For arch linux, this is done with a package manager called [pacman](https://wiki.archlinux.org/title/Pacman). Other linux distros use different package managers (for example, Ubuntu uses apt). `sudo` is explained [here](https://wiki.archlinux.org/title/Sudo) and works out of the box on this distro. No root password is set, so no need to enter any password. There may be multiple attempts to download the packages as the pacman mirrorlist is not set right on this distro at the start. That problem will fix itself.
+9. **Update the system**. For arch linux, this is done with a package manager called [pacman](https://wiki.archlinux.org/title/Pacman). Other linux distros use different package managers (for example, Ubuntu uses apt). `sudo` is explained [here](https://wiki.archlinux.org/title/Sudo) and works out of the box on this distro. No root password is set, so no need to enter any password. There may be multiple attempts to download the packages as the pacman mirrorlist is not set right on this distro at the start. That problem will fix itself. After you have logged in with ssh, on your cloud server, use (you only need to type the command from `sudo` onward - I use `gcloud>` as the prompt here to indicate that this is not your local/home/work computer):
 
-`>sudo pacman -Syu`
+`gcloud>sudo pacman -Syu`
 
 10. **Edit the pacman mirrorlist**. The mirrorlist is a list of servers that provide the arch linux packages. First we download a simple text editor, [nano](https://www.nano-editor.org/dist/latest/nano.html). In the mirrorlist, you want to comment out (add # to the beginning of lines) of servers that are **not** near your cloud server. After you're done, you want the first five remaining servers in the file to be on the same continent as your cloud server. When you're done editing, press `ctrl-X` to exit.
  
-`>sudo pacman -S nano`
+`gcloud>sudo pacman -S nano`
 
-`>sudo nano nano /etc/pacman.d/mirrorlist`
+`gcloud>sudo nano nano /etc/pacman.d/mirrorlist`
 
 10. **Install packages needed for the webserver and to support some of the programs we will use.** If you have issues with "unknown trust" or invalid keys, the [arch linux wiki](https://wiki.archlinux.org/title/Pacman#Signature_from_%22User_%3Cemail@example.org%3E%22_is_unknown_trust,_installation_failed) provides a couple of solutions. One undocumented solution is to edit the pacman mirrorlist file, as some mirrors contain compromised packages.
 
-`>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz apache`
+`gcloud>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz apache`
 
 11. **Enable and start the webserver**. For arch linux:
 
-`systemctl start httpd.service`
-`systemctl enable httpd.service`
-`systemctl status httpd.service`
+`gcloud>systemctl start httpd.service`
+
+`gcloud>systemctl enable httpd.service`
+
+`gcloud>systemctl status httpd.service`
+
 
 
 
