@@ -5,13 +5,13 @@ Don't give too quickly: The first 8 steps are the most challenging, it took me a
 
 1. **Create an account** at [cloud.google.com](cloud.google.com).
 2. **Create a new *project* for your microbial ecology work** by clicking on the arrow next to **My First Project** in the blue bar. While creating your *project*, you also get to choose your location/datacenter. You can pick one that is close to you, geographically, so you can have a speedy connection to your cloud server.
-3. **Install the [Google Cloud SDK](https://cloud.google.com/sdk/docs/install)** on your local/home/work computer. This toolkit provides command-line control over all your cloud resources. Don't forget to initialize it after installation:
-
-`>./google-cloud-sdk/bin/gcloud init'
+3. **Install the [Google Cloud SDK](https://cloud.google.com/sdk/docs/install)** on your local/home/work computer. This toolkit provides command-line control over all your cloud resources.
  
-4. **Create a ssh key pair**. You will want to connect to your cloud server using *ssh*. To do that you need to create a pair of ssh keys and attach them to your project. For windows, you can find instructions [here](https://phoenixnap.com/kb/generate-ssh-key-windows-10). For linux (if directory `~/.ssh` does not exist you first need to create it: `mkdir ~/.ssh`):
+4. **Create a ssh key pair**. You will want to connect to your cloud server using *ssh*. To do that you need to create a pair of ssh keys and attach them to your project. For windows, you can find instructions [here](https://phoenixnap.com/kb/generate-ssh-key-windows-10). For linux:
 
 `>ssh-keygen -f ~/.ssh/google_cloud`
+
+You only need to enter the command from `ssh-keygen` onward. The `>` designates the shell prompt, and can look different on your computer.  If the directory `~/.ssh` does not exist, you first need to create it: `>mkdir ~/.ssh`. 
 
 5. **Enable ssh access on gcloud**.To enable ssh login on gcloud and share your public key with your gcloud project, use the Google Cloud SDK (note that on Windows your public ssh key may be in a different location than `~/.ssh/google_cloud.pub`) as follows:
 
@@ -61,11 +61,11 @@ The `-i` option points to the file with your private ssh key. The `-o` option by
 
 11. **Enable and start the webserver**. For arch linux:
 
-`gcloud>systemctl start httpd.service`
+`gcloud>sudo systemctl start httpd.service`
 
-`gcloud>systemctl enable httpd.service`
+`gcloud>sudo systemctl enable httpd.service`
 
-`gcloud>systemctl status httpd.service`
+`gcloud>sudo systemctl status httpd.service`
 
 
 
