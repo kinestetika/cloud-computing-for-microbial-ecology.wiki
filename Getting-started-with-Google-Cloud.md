@@ -59,7 +59,7 @@ You can simply press enter on any questions you get, as the default answer is al
 
 `gcloud>sudo nano /etc/pacman.d/mirrorlist`
 
-10. **Install packages needed for the webserver and to support some of the programs we will use.** If you have issues with "unknown trust" or invalid keys, the [arch linux wiki](https://wiki.archlinux.org/title/Pacman#Signature_from_%22User_%3Cemail@example.org%3E%22_is_unknown_trust,_installation_failed) provides a couple of solutions. One undocumented solution is to edit the pacman mirrorlist file, as some mirrors contain compromised packages.
+10. **Install packages needed for the webserver and to support some of the programs we will use.** If you have issues with "unknown trust" or invalid keys, the [arch linux wiki](https://wiki.archlinux.org/title/Pacman#Signature_from_%22User_%3Cemail@example.org%3E%22_is_unknown_trust,_installation_failed) provides a couple of solutions. One undocumented solution is to edit the pacman mirrorlist file, as some mirrors apparently contain compromised packages.
 
 `gcloud>sudo pacman -S base-devel python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz apache`
 
