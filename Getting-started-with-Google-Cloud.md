@@ -3,7 +3,7 @@ One nice thing about **gcloud** is that you receive $300 of credits to get start
 ## Cookbook
 Don't give up too quickly here: The first 8 steps are the most challenging, it took me a few days to find my way around. After that everything becomes quite straightforward. 
 
-1. **Create an account** at [cloud.google.com](cloud.google.com).
+1. **Create an account** at [cloud.google.com](http://cloud.google.com).
 2. **Create a new *project* for your microbial ecology work** by clicking on the arrow next to **My First Project** in the blue bar. While creating your *project*, you also get to choose your location/datacenter. You can pick one that is close to you, geographically, so you can have a speedy connection to your cloud server.
 3. **Install the [Google Cloud SDK](https://cloud.google.com/sdk/docs/install)** on your local/home/work computer. This toolkit provides command-line control over all your cloud resources.
  
