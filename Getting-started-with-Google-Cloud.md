@@ -11,7 +11,7 @@ Don't give up too quickly here: The first 8 steps are the most challenging, it t
 
 `>ssh-keygen -f ~/.ssh/google_cloud`
 
-You only need to enter the command from `ssh-keygen` onward. The `>` designates the shell prompt, and can look different on your computer.  If the directory `~/.ssh` does not exist, you first need to create it: `>mkdir ~/.ssh`. 
+**Important:** You only need to enter this command from `ssh-keygen` onward. The `>` designates the shell prompt, and can look different on your computer.  If the directory `~/.ssh` does not exist, you first need to create it: `>mkdir ~/.ssh`. Note that "~" is a shortcut for your home directory, read [this](https://linuxforbeginners.blogspot.com/2013/01/tilde-command-in-linux.html) if that is news for you.
 
 5. **Enable ssh access on gcloud**.To enable ssh login on gcloud and share your public key with your gcloud project, use the Google Cloud SDK (note that on Windows your public ssh key may be in a different location than `~/.ssh/google_cloud.pub`) as follows:
 
