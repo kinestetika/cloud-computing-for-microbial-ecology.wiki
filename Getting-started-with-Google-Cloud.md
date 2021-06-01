@@ -2,17 +2,17 @@ One nice thing about **gcloud** is that you receive $300 of credits to get start
 
 ## Cookbook
 
-1. Go to [cloud.google.com](cloud.google.com), create an account.
-2. Find your way to the dashboard and create a *project* for your microbial ecology work. While creating your *project*, you also get to choose your location/datacenter. You can pick one that is close to you, geographically, so you can have a speedy connection to your cloud server.
-3. Install the [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) on your local/home/work computer. This toolkit provides command-line control over all your cloud resources. Don't forget to initialize it after installation:
+1. **Create an account** at [cloud.google.com](cloud.google.com).
+2. **Create a new *project* for your microbial ecology work** by clicking on the arrow next to **My First Project** in the blue bar. While creating your *project*, you also get to choose your location/datacenter. You can pick one that is close to you, geographically, so you can have a speedy connection to your cloud server.
+3. **Install the [Google Cloud SDK](https://cloud.google.com/sdk/docs/install)** on your local/home/work computer. This toolkit provides command-line control over all your cloud resources. Don't forget to initialize it after installation:
 
 `>./google-cloud-sdk/bin/gcloud init'
  
-4. You will want to connect to your cloud server using *ssh*. To do that you need to create a pair of ssh keys and attach them to your project. For windows, you can find instructions [here](https://phoenixnap.com/kb/generate-ssh-key-windows-10). For linux (if directory `~/.ssh` does not exist you first need to create it: `mkdir ~/.ssh`):
+4. **Create a ssh key pair**. You will want to connect to your cloud server using *ssh*. To do that you need to create a pair of ssh keys and attach them to your project. For windows, you can find instructions [here](https://phoenixnap.com/kb/generate-ssh-key-windows-10). For linux (if directory `~/.ssh` does not exist you first need to create it: `mkdir ~/.ssh`):
 
 `>ssh-keygen -f ~/.ssh/google_cloud`
 
-5. To enable ssh login on gcloud and share your public key with your gcloud project, use the Google Cloud SDK (note that on Windows your public ssh key may be in a different location than `~/.ssh/google_cloud.pub`) as follows:
+5. **Enable ssh access on gcloud**.To enable ssh login on gcloud and share your public key with your gcloud project, use the Google Cloud SDK (note that on Windows your public ssh key may be in a different location than `~/.ssh/google_cloud.pub`) as follows:
 
 `>gcloud compute project-info add-metadata --metadata enable-oslogin=TRUE`
 
@@ -20,11 +20,11 @@ One nice thing about **gcloud** is that you receive $300 of credits to get start
 
 `>gcloud compute os-login ssh-keys add --key-file=~/.ssh/google_cloud.pub`
 
-6. It is quite convenient to equip your cloud server (see below) with a webserver. Some programs provide web pages or images as output. With a webserver, you will be able to view the results without transferring them first to your local/home/work computer. Also, you will be able to easily share large files with your collaborators. To make this possible, you need to configure your project's firewall to give HTTP access to your server:
+6. **Configure the firewall for HTTP access to your server**. It is quite convenient to equip your cloud server (see below) with a webserver. Some programs provide web pages or images as output. With a webserver, you will be able to view the results without transferring them first to your local/home/work computer. Also, you will be able to easily share large files with your collaborators. To make this possible, you need to configure your project's firewall to give HTTP access to your server:
 
 `>gcloud compute firewall-rules create http --direction ingress --action allow --target-tags webserver --rules TCP:80`
  
-7. Use the SDK to create your first *compute instance*. The *compute instance* is the actual server:
+7. **Create your first *compute instance***, using the SDK. The *compute instance* is the actual server:
 
 `>gcloud compute instances create arch-image --image-project=arch-linux-gce --image-family=arch --machine-type e2-medium --boot-disk-size=20G --boot-disk-type=pd-standard --tags=webserver`
 
@@ -38,7 +38,7 @@ Finally, we tag this *compute instance* as `webserver`, which tells your project
 
 After the server is completed, **gcloud** will tell you the external IP address of your server, which you will need to login with ssh.  
 
-8. Log into your server using ssh:
+8. **Log into your server using ssh**:
 
 `ssh -i ~/.ssh/google_cloud -o UserKnownHostsFile=/dev/null MY_GCLOUD_USER_ID@EXTERNAL_IP_ADDRESS`
 
