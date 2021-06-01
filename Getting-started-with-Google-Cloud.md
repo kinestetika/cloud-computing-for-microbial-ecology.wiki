@@ -51,6 +51,8 @@ The `-i` option points to the file with your private ssh key. The `-o` option by
 
 `gcloud>sudo pacman -Syu`
 
+You can simply press enter on any questions you get, as the default answer is always the best one.
+
 10. **Edit the pacman mirrorlist**. The mirrorlist is a list of servers that provide the arch linux packages. First we download a simple text editor, [nano](https://www.nano-editor.org/dist/latest/nano.html). In the mirrorlist, you want to comment out (add # to the beginning of lines) of servers that are **not** near your cloud server. After you're done, you want the first five remaining servers in the file to be on the same continent as your cloud server. When you're done editing, press `ctrl-X` to exit.
  
 `gcloud>sudo pacman -S nano`
