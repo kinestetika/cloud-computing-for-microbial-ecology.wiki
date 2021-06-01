@@ -1,7 +1,7 @@
 One nice thing about **gcloud** is that you receive $300 of credits to get started (at this moment). These credits expire after 90 days. That means you can explore if the cloud is something for you and learn to find your way around. Another nice aspect of **gcloud** is that NCBI's Sequence Read Archive (SRA) is hosted on gcloud and that you get speedy access to that resource. Another nice aspect is the amount of documentation available. One disadvantage of **gcloud** is that you only get access to limited compute resources for free, enough for small projects, but not scalable to large projects. One final disadvantage of gcloud is that it is very versatile and therefore you can get lost in all the available options and possibilities.
 
 ## Cookbook
-Don't give up too quickly here: The first 8 steps are the most challenging, it took me a few days to find my way around. After that everything becomes quite straightforward. 
+Don't give up too quickly here: The first 10 steps are the most challenging, it took me a few days to find my way around. After that everything becomes quite straightforward. 
 
 1. **Create an account** at [cloud.google.com](http://cloud.google.com).
 2. **Create a new *project* for your microbial ecology work** by clicking on the arrow next to **My First Project** in the blue bar. While creating your *project*, you also get to choose your location/datacenter. You can pick one that is close to you, geographically, so you can have a speedy connection to your cloud server.
