@@ -1,6 +1,7 @@
-One nice thing about **gcloud** is that you receive $300 of credits to get started (at this moment). That means you can explore if the cloud is something for you and learn to find your way around. The other nice aspect of **gcloud** is that NCBI's Sequence Read Archive (SRA) is hosted on gcloud and that you get speedy access to that resource. The disadvantage of **gcloud** is that you only get access to limited compute resources for free, enough for small projects, but not scalable to large projects.
+One nice thing about **gcloud** is that you receive $300 of credits to get started (at this moment). These credits expire after 90 days. That means you can explore if the cloud is something for you and learn to find your way around. The other nice aspect of **gcloud** is that NCBI's Sequence Read Archive (SRA) is hosted on gcloud and that you get speedy access to that resource. The disadvantage of **gcloud** is that you only get access to limited compute resources for free, enough for small projects, but not scalable to large projects.
 
 ## Cookbook
+Don't give too quickly: The first 8 steps are the most challenging, it took me a few days to find my way around. After that everything becomes quite straightforward. 
 
 1. **Create an account** at [cloud.google.com](cloud.google.com).
 2. **Create a new *project* for your microbial ecology work** by clicking on the arrow next to **My First Project** in the blue bar. While creating your *project*, you also get to choose your location/datacenter. You can pick one that is close to you, geographically, so you can have a speedy connection to your cloud server.
@@ -43,4 +44,20 @@ After the server is completed, **gcloud** will tell you the external IP address 
 `ssh -i ~/.ssh/google_cloud -o UserKnownHostsFile=/dev/null MY_GCLOUD_USER_ID@EXTERNAL_IP_ADDRESS`
 
 The `-i` option points to the file with your private ssh key. The `-o` option bypasses the user known hosts file, avoiding your ssh program to panick because of the way **gcloud** recycles IP addresses. MY_GCLOUD_USER_ID is different from your gcloud user name. For example, when your **gcloud** username is "myname@gmail.com", you should use "myname_gmail_com" here.
+
+9. **Update the system**. For arch linux, this is done with a package manager called [pacman](https://wiki.archlinux.org/title/Pacman). Other linux distros use different package managers (for example, Ubuntu uses apt). `sudo` is explained [here](https://wiki.archlinux.org/title/Sudo) and works out of the box on this distro. No root password is set, so no need to enter any password. There may be multiple attempts to download the packages as the pacman mirrorlist is not set right on this distro at the start. That problem will fix itself. If pacman complains about signatures, run `pacman -Sy archlinux-keyring` first, and try again.
+
+`sudo pacman -Syu`
+
+10. **Install packages needed for the webserver and to support some of the programs we will use.**
+
+`sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz apache`
+
+11. **Enable and start the webserver**. For arch linux:
+
+`systemctl start httpd.service`
+`systemctl enable httpd.service`
+`systemctl status httpd.service`
+
+
 
