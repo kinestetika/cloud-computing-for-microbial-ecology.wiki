@@ -1,4 +1,4 @@
-One nice thing about **gcloud** is that you receive $300 of credits to get started. That means you can explore if the cloud is something for you and learn to find your way around. The other nice aspect of **gcloud** is that NCBI's Sequence Read Archive (SRA) is hosted on gcloud and that you get speedy access to that resource. The disadvantage of **gcloud** is that you only get access to limited compute resources for free, enough for small projects, but not scalable to large projects.
+One nice thing about **gcloud** is that you receive $300 of credits to get started (at this moment). That means you can explore if the cloud is something for you and learn to find your way around. The other nice aspect of **gcloud** is that NCBI's Sequence Read Archive (SRA) is hosted on gcloud and that you get speedy access to that resource. The disadvantage of **gcloud** is that you only get access to limited compute resources for free, enough for small projects, but not scalable to large projects.
 
 ## Cookbook
 
@@ -22,6 +22,12 @@ One nice thing about **gcloud** is that you receive $300 of credits to get start
 
 6. It is quite convenient to equip your cloud server (see below) with a webserver. Some programs provide web pages or images as output. With a webserver, you will be able to view the results without transferring them first to your local/home/work computer. Also, you will be able to easily share large files with your collaborators. To make this possible, you need to configure your project's firewall to give http access to your server:
 
-`>gcloud compute firewall-rules create http --direction ingress --action allow --target-tags webserver -rules TCP:80`
+`>gcloud compute firewall-rules create http --direction ingress --action allow --target-tags webserver --rules TCP:80`
  
-6. Use the SDK to create your first *compute instance*. The *compute instance* is the actual server. 
+7. Use the SDK to create your first *compute instance*. The *compute instance* is the actual server:
+
+`>gcloud compute instances create arch-image --image-project=arch-linux-gce --image-family=arch --machine-type e2-medium --tags=webserver --boot-disk-size=20G --boot-disk-type=pd-balanced`
+
+This command tells **gcloud** to do the following: First, it specifies what *image* to use to create your server. An *image* is equivalent to the hard drive of your local/home/work computer, which contains, most importantly, the operating system. The image I use here is a public image initialized with an [Arch linux](https://archlinux.org/) distribution [customized for use on **gcloud**](https://github.com/GoogleCloudPlatform/compute-archlinux-image-builder). Images for other linux distributions, such as Ubuntu, are also available. I use arch linux because it is easy to work with and very well documented. You can find a list of available images by typing `>gcloud compute images list`. Next, the command specifies the actual machine used for the server. You can find a list of available machine types [here](https://cloud.google.com/compute/docs/machine-types). As a starting user, you only have access to limited resources, for n1-standard machine types, n1-standard-16 is the biggest, it only has 8 hyper-threaded cores (16 threads). The bigger the machine, the more costly it is to run. `e2-medium` has 2 cores (4 threads) and costs $0.033 per h. This machine is small, but more than sufficient for setting things up.
+
+ 
