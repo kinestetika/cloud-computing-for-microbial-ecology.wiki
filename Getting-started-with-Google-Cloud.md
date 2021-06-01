@@ -17,7 +17,9 @@ You only need to enter the command from `ssh-keygen` onward. The `>` designates 
 
 `>gcloud compute project-info add-metadata --metadata enable-oslogin=TRUE`
 
-`>gcloud compute instances add-iam-policy-binding k-strategy --member=user:MY_GCLOUD_USERNAME –role=roles/compute.osAdminLogin`
+`>gcloud compute instances add-iam-policy-binding k-strategy --member=user:MY_GCLOUD_USERNAME --role=roles/compute.osAdminLogin`
+
+Here, MY_GCLOUD_USERNAME may be something like "myname@gmail.com".
 
 `>gcloud compute os-login ssh-keys add --key-file=~/.ssh/google_cloud.pub`
 
