@@ -88,9 +88,9 @@ You can simply press enter on any questions you get, as the default answer is al
 
 `gcloud>mkdir ~/public_html`
 
-`gcloud>chmod o+x ~/public_html
+`gcloud>chmod o+x ~/public_html`
 
-`gcloud>chmod -R o+r ~/public_html
+`gcloud>chmod -R o+r ~/public_html`
 
 `gcloud>sudo systemctl start httpd.service`
 
