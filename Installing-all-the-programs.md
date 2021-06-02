@@ -1,10 +1,10 @@
 Installation of all the programs we need for microbial ecology is a lot of work and sometimes requires considerable expertise. The installations are a work in progress as new, better versions of programs appear at unpredictable times and installations need to be updated regularly. Sometimes, newer programs are developed that can replace older ones.
 
-My hope is that we will be able to share the installed programs as a community resource, available to all in a public cloud storage bucket. This will make everybody's life easier and will improve reproducibility. What I'm sharing here, is my experience installing the programs listed at [[Scope-and-List-of-Programs]].
+My hope is that we will be able to share the installed programs as a community resource, available to all in a public cloud storage bucket. This will make everybody's life easier and will improve reproducibility. What I'm sharing here, is my experience installing the programs listed at [[Scope-and-List-of-Programs]]. Hopefully, you will be able to use the outcome of this process and will not need to do this yourself.
 
 ## Cookbook
 
-1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system, but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means, we'll make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**.
+1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**.
 
 2. **Compiled programs - precompiled binaries.** The installation of these programs simply consists of downloading the program and putting the file or folder in the right place. From our list, the following programs fall into this category:
 
@@ -15,7 +15,7 @@ A typical procedure consists of going to website of the program, copying the dow
 `cloud>wget PASTE_DOWNLOAD_LINK`
 `cloud>tar -zxf DOWNLOADED_FILE
 
-Then, you need to inspect the folder and copy the executable files to the /bio/bin folder or its subfolders.
+Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
 
 3. **Compiled programs - still needing compilation.** These programs require compilation after download, before they can be run. From our list, the following programs fall into this category:
 
@@ -33,9 +33,26 @@ Usually, compilation is next:
 
 `cloud>make`
 
-Finally, the executable programs are transferred to their final destination. For this, we will want to point to our custom folder, `/bio/bin`, usually by using the PREFIX parameter:
+Finally, the executable programs are transferred to their final destination. For this, we will want to point the install script to our custom folder, `/bio/bin`, usually by using the PREFIX parameter:
 
 `cloud>make install --PREFIX=/bio/bin`
+
+4. **Python programs.** Python programs are a joy to install. From our list, the following programs fall into this category:
+
+>checkm, gtdbtk, irep, drep, instrain, concoct, vamb, eukrep, virsorter2, cutadapt, flye
+
+First we create a virtual environment for the python programs, and activate it:
+
+`cloud>cd /bio/bin`
+`cloud>python -m virtualenv python_env`
+`cloud>source python_env/bin/activate`
+
+Now, we can install the programs using `pip`. Many python programs depend on certain public python libraries. In some cases, these are installed automatically. In others, you need to manually them yourself, first. For example, for checkm:
+
+`(python_env) cloud>pip3 install numpy`
+`(python_env) cloud>pip3 install matplotlib`
+`(python_env) cloud>pip3 install pysam`
+`(python_env) cloud>pip3 install checkm-genome`
 
 
 
