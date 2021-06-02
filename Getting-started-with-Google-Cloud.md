@@ -86,6 +86,12 @@ You can simply press enter on any questions you get, as the default answer is al
 
 11. **Enable and start the webserver**. For arch linux:
 
+`gcloud>mkdir ~/public_html`
+
+`gcloud>chmod o+x ~/public_html
+
+`gcloud>chmod -R o+r ~/public_html
+
 `gcloud>sudo systemctl start httpd.service`
 
 `gcloud>sudo systemctl enable httpd.service`
