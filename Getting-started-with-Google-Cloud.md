@@ -12,9 +12,8 @@ Don't give up too quickly here: The first 10 steps are the most challenging, it 
 `>ssh-keygen -f ~/.ssh/google_cloud`
 
 
-***
-**Beginners:** You only need to enter this command from `ssh-keygen` onward. The `>` designates the shell prompt, and can look different on your computer.  If the directory `~/.ssh` does not exist, you first need to create it: `>mkdir ~/.ssh`. Note that "~" is a shortcut for your home directory, read [this](https://linuxforbeginners.blogspot.com/2013/01/tilde-command-in-linux.html) if that is news for you. There are many tutorials on line on linux basics - this cookbook assumes some basic knowledge.
-***
+
+>**Beginners:** You only need to enter this command from `ssh-keygen` onward. The `>` designates the shell prompt, and can look different on your computer.  If the directory `~/.ssh` does not exist, you first need to create it: `>mkdir ~/.ssh`. Note that "~" is a shortcut for your home directory, read [this](https://linuxforbeginners.blogspot.com/2013/01/tilde-command-in-linux.html) if that is news for you. There are many tutorials on line on linux basics - this cookbook assumes some basic knowledge.
 
 5. **Enable ssh access on gcloud**.To enable ssh login on gcloud and share your public key with your gcloud project, use the Google Cloud SDK (note that on Windows your public ssh key may be in a different location than `~/.ssh/google_cloud.pub`) as follows:
 
@@ -50,13 +49,7 @@ After the server is completed, **gcloud** will tell you the external IP address 
 
 The `-i` option points to the file with your private ssh key. The `-o` option bypasses the user known hosts file, avoiding your ssh program to panic because of the way **gcloud** recycles IP addresses. MY_GCLOUD_USER_ID is different from your gcloud user name. For example, when your **gcloud** username is "myname@gmail.com", you should use "myname_gmail_com" here.
 
-9. **Update the system**. For arch linux, this is done with a package manager called [pacman](https://wiki.archlinux.org/title/Pacman). Other linux distros use different package managers (for example, Ubuntu uses apt). `sudo` is explained [here](https://wiki.archlinux.org/title/Sudo) and works out of the box on this distro. No root password is set, so no need to enter any password. There may be multiple attempts to download the packages as the pacman mirrorlist is not set right on this distro at the start. We'll fix that problem in the next step. After you have logged in with ssh, on your cloud server, use (you only need to type the command from `sudo` onward - I use `gcloud>` as the prompt here to indicate that this is **not** your local/home/work computer):
-
-`gcloud>sudo pacman -Syu`
-
-You can simply press enter on any questions you get, as the default answer is always the best one.
-
-10. **Replace the pacman mirrorlist**. The mirrorlist is a list of servers that provide the arch linux packages. I noticed that there is a problem with the mirrorlist of the arch linux image on gcloud. It needs to be replaced to be able to continue. On your local/home/work computer, open a simple text editor and copy/paste:
+9. **Replace the pacman mirrorlist**. Pacman is the arch linux package manager. The mirrorlist is a list of servers that provide the arch linux packages. I noticed that there is a problem with the mirrorlist of the arch linux image on gcloud. It needs to be replaced to be able to continue. On your local/home/work computer, open a simple text editor and copy/paste:
 ***
 `Server = http://mirror.csclub.uwaterloo.ca/archlinux/$repo/os/$arch`
 
@@ -75,9 +68,17 @@ Transfer the file to your cloud server:
 
 And on the cloud server, move it where pacman expects it:
 
+>**Beginners:** You only need to type the command from `sudo` onward - I use `gcloud>` as the prompt here to indicate that this is **not** your local/home/work computer.
+
 `gcloud>sudo mv /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.back`
 
 `gcloud>sudo mv mirrorlist /etc/pacman.d/`
+
+10. **Update the system**. For arch linux, this is done with a package manager called [pacman](https://wiki.archlinux.org/title/Pacman). Other linux distros use different package managers (for example, Ubuntu uses apt). `sudo` is explained [here](https://wiki.archlinux.org/title/Sudo) and works out of the box on this distro. No root password is set, so no need to enter any password:
+
+`gcloud>sudo pacman -Syu`
+
+You can simply press enter on any questions you get, as the default answer is always the best one.
 
 10. **Install packages needed for the webserver and to support some of the programs we will use.** If you have issues with "unknown trust" or invalid keys, the [arch linux wiki](https://wiki.archlinux.org/title/Pacman#Signature_from_%22User_%3Cemail@example.org%3E%22_is_unknown_trust,_installation_failed) provides a couple of solutions. One undocumented solution is to edit the pacman mirrorlist file, as some mirrors apparently contain compromised packages. If you comment them out, that can solve the problem. After you edit the mirrorlist, you may need to run `sudo pacman -Sc` to purge any compromised packages that are still cached. 
 
