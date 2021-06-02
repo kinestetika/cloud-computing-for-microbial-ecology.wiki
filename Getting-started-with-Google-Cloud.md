@@ -53,8 +53,6 @@ The `-i` option points to the file with your private ssh key. The `-o` option by
 ***
 `Server = http://mirror.csclub.uwaterloo.ca/archlinux/$repo/os/$arch`
 
-`Server = https://mirror.csclub.uwaterloo.ca/archlinux/$repo/os/$arch`
-
 `Server = http://mirror2.evolution-host.com/archlinux/$repo/os/$arch`
 
 `Server = http://mirror.its.dal.ca/archlinux/$repo/os/$arch`
