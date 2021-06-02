@@ -56,15 +56,32 @@ The `-i` option points to the file with your private ssh key. The `-o` option by
 
 You can simply press enter on any questions you get, as the default answer is always the best one.
 
-10. **Edit the pacman mirrorlist**. The mirrorlist is a list of servers that provide the arch linux packages. First we download a simple text editor, [nano](https://www.nano-editor.org/dist/latest/nano.html). In the mirrorlist, you want to comment out (add # to the beginning of lines) of servers that are **not** near your cloud server. After you're done, you want the first five remaining servers in the file to be on the same continent as your cloud server. When you're done editing, press `ctrl-X` to exit.
- 
-`gcloud>sudo pacman -S nano`
+10. **Replace the pacman mirrorlist**. The mirrorlist is a list of servers that provide the arch linux packages. I noticed that there is a problem with the mirrorlist of the arch linux image on gcloud. It needs to be replaced to be able to continue. On your local/home/work computer, open a simple text editor and copy/paste:
+***
+`Server = http://mirror.csclub.uwaterloo.ca/archlinux/$repo/os/$arch`
 
-`gcloud>sudo nano /etc/pacman.d/mirrorlist`
+`Server = https://mirror.csclub.uwaterloo.ca/archlinux/$repo/os/$arch`
+
+`Server = http://mirror2.evolution-host.com/archlinux/$repo/os/$arch`
+
+`Server = http://mirror.its.dal.ca/archlinux/$repo/os/$arch`
+***
+ 
+Save the text file as "mirrorlist".
+
+Transfer the file to your cloud server:
+
+`>scp -i ~/.ssh/google_cloud path/to/mirrorlist MY_GCLOUD_USER_ID@EXTERNAL_IP_ADDRESS:~`
+
+And on the cloud server, move it where pacman expects it:
+
+`gcloud>sudo mv /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.back`
+
+`gcloud>sudo mv mirrorlist /etc/pacman.d/`
 
 10. **Install packages needed for the webserver and to support some of the programs we will use.** If you have issues with "unknown trust" or invalid keys, the [arch linux wiki](https://wiki.archlinux.org/title/Pacman#Signature_from_%22User_%3Cemail@example.org%3E%22_is_unknown_trust,_installation_failed) provides a couple of solutions. One undocumented solution is to edit the pacman mirrorlist file, as some mirrors apparently contain compromised packages. If you comment them out, that can solve the problem. After you edit the mirrorlist, you may need to run `sudo pacman -Sc` to purge any compromised packages that are still cached. 
 
-`gcloud>sudo pacman -S base-devel python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz git apache`
+`gcloud>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz git apache cpanminus`
 
 11. **Enable and start the webserver**. For arch linux:
 
