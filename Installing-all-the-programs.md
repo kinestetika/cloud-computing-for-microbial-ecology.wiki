@@ -1,12 +1,10 @@
 Installation of all the programs we need for microbial ecology is a lot of work and sometimes requires considerable expertise. The installations are a work in progress as new, better versions of programs appear at unpredictable times and installations need to be updated regularly. Sometimes, newer programs are developed that can replace older ones.
 
-My hope is that we will be able to share the installed programs as a community resource, available to all in a public cloud storage bucket. This will make everybody's life easier and will improve reproducibility. What I'm sharing here, is my experience installing the programs listed at [[]].
+My hope is that we will be able to share the installed programs as a community resource, available to all in a public cloud storage bucket. This will make everybody's life easier and will improve reproducibility. What I'm sharing here, is my experience installing the programs listed at [[Scope-and-List-of-Programs]].
 
 ## Cookbook
 
-
-
-1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system, but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**.
+1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system, but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means, we'll make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**.
 
 2. **Compiled programs - precompiled binaries.** The installation of these programs simply consists of downloading the program and putting the file or folder in the right place. From our list, the following programs fall into this category:
 
@@ -14,14 +12,31 @@ My hope is that we will be able to share the installed programs as a community r
 
 A typical procedure consists of going to website of the program, copying the download link for the binary matching our operating system (linux/unix 64 bits i86), and typing:
 
-`gcloud>wget PASTE_DOWNLOAD_LINK`
-`gcloud>tar -zxf DOWNLOADED_FILE
+`cloud>wget PASTE_DOWNLOAD_LINK`
+`cloud>tar -zxf DOWNLOADED_FILE
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder or its subfolders.
 
 3. **Compiled programs - still needing compilation.** These programs require compilation after download, before they can be run. From our list, the following programs fall into this category:
 
->mafft, 
+>mafft, mummer, prodigal, aragorn, idba, crass, maxbin2, bowtie, samtools, bcftools, repeatscout, genometools, minced, recon, hmmer, raxml, pullseq, bedtools2, mcl, cdhit
+
+If the program is on a project page, we need to use `wget` and `tar` to obtain and unpack the code, as above. If the program has a github page, the first step consists of:
+
+`cloud>git clone GITHUB_LINK`
+
+Next, we read the README or INSTALL file. We follow the instructions. Sometimes we're instructed to configure the build environment first:
+
+`cloud>./configure`
+
+Usually, compilation is next:
+
+`cloud>make`
+
+Finally, the executable programs are transferred to their final destination. For this, we will want to point to our custom folder, `/bio/bin`, usually by using the PREFIX parameter:
+
+`cloud>make install --PREFIX=/bio/bin`
+
 
 
  
