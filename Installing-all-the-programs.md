@@ -13,6 +13,7 @@ My hope is that we will be able to share the installed programs as a community r
 A typical procedure consists of going to website of the program, copying the download link for the binary matching our operating system (linux/unix 64 bits i86), and typing:
 
 `cloud>wget PASTE_DOWNLOAD_LINK`
+
 `cloud>tar -zxf DOWNLOADED_FILE
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
@@ -44,14 +45,19 @@ Finally, the executable programs are transferred to their final destination. For
 First we create a virtual environment for the python programs, and activate it:
 
 `cloud>cd /bio/bin`
+
 `cloud>python -m virtualenv python_env`
+
 `cloud>source python_env/bin/activate`
 
 Now, we can install the programs using `pip`. Many python programs depend on certain public python libraries. In some cases, these are installed automatically. In others, you need to manually them yourself, first. For example, for checkm:
 
 `(python_env) cloud>pip3 install numpy`
+
 `(python_env) cloud>pip3 install matplotlib`
+
 `(python_env) cloud>pip3 install pysam`
+
 `(python_env) cloud>pip3 install checkm-genome`
 
 
