@@ -40,7 +40,7 @@ Finally, the executable programs are transferred to their final destination. For
 
 4. **Python programs.** Python programs are a joy to install. From our list, the following programs fall into this category:
 
->checkm, gtdbtk, irep, drep, instrain, concoct, vamb, eukrep, virsorter2, cutadapt, flye
+>checkm, gtdbtk, irep, drep, instrain, concoct, vamb, eukrep, virsorter2, cutadapt, flye, minpath
 
 First we create a virtual environment for the python programs, and activate it:
 
@@ -60,7 +60,13 @@ Now, we can install the programs using `pip`. Many python programs depend on cer
 
 `(python_env) cloud>pip3 install checkm-genome`
 
+5. **R programs**
 
+6. **perl programs.** From our list, the following programs fall into this category:
+
+>ANIcalculator, prokka, metaerg, prothint, metaamp, repeatmasker, phyloflash, 
+
+Perl programs and libraries can be tricky to install.  
 
  
  
