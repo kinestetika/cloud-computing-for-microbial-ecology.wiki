@@ -14,7 +14,7 @@ A typical procedure consists of going to website of the program, copying the dow
 
 `cloud>wget PASTE_DOWNLOAD_LINK`
 
-`cloud>tar -zxf DOWNLOADED_FILE
+`cloud>tar -zxf DOWNLOADED_FILE`
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
 
