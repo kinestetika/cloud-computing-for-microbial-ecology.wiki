@@ -87,9 +87,9 @@ Notes:
 
 
 
-5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs fall into this category:
+5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs include python scripts:
 
->[checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [concoct](https://github.com/BinPro/CONCOCT), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [drep](https://drep.readthedocs.io/en/latest/installation.html), [EukRep](https://github.com/patrickwest/EukRep), [flye](https://github.com/fenderglass/Flye/), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [instrain](https://github.com/MrOlm/instrain), [iRep](https://github.com/christophertbrown/iRep), [MinPath](https://github.com/mgtools/MinPath), [vamb](https://github.com/RasmussenLab/vamb), [virsorter2](https://github.com/jiarong/VirSorter2) 
+>[checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [concoct](https://github.com/BinPro/CONCOCT), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [drep](https://drep.readthedocs.io/en/latest/installation.html), [EukRep](https://github.com/patrickwest/EukRep), [flye](https://github.com/fenderglass/Flye/), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [instrain](https://github.com/MrOlm/instrain), [iRep](https://github.com/christophertbrown/iRep), [MinPath](https://github.com/mgtools/MinPath), [prothint](https://github.com/gatech-genemark/ProtHint), [vamb](https://github.com/RasmussenLab/vamb), [virsorter2](https://github.com/jiarong/VirSorter2) 
 
 First we create a virtual environment for the python programs, and activate it:
 
@@ -141,7 +141,7 @@ To install the dastool R libraries (note that download link may change if a newe
 `cloud>cd DAS_Tool-1.1.2/`  
 `cloud>R CMD INSTALL ./package/DASTool_1.1.2.tar.gz`
 
-7. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs fall into this category:
+7. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs include perl scripts:
 
 >[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [prokka](https://github.com/tseemann/prokka), [metaerg](https://github.com/xiaoli-dong/metaerg), [prothint](https://github.com/gatech-genemark/ProtHint), [metaamp](https://github.com/xiaoli-dong/metaamp), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [phyloflash](https://github.com/HRGV/phyloFlash/releases)
 
