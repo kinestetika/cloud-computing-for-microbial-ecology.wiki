@@ -5,5 +5,5 @@ Table of contents
 2. [[Getting started with Upcloud]]
 3. [[Scope-and-List-of-Programs]]
 4. [[Installing all the programs]]
-
+5. [[Getting compute images in and out cloud storage]]
 
