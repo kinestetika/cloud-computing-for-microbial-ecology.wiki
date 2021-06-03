@@ -20,7 +20,7 @@ Then, you need to inspect the folder and copy the executable files to the /bio/b
 
 3. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
 
->[mafft](https://mafft.cbrc.jp/alignment/software/), [mummer](https://github.com/mummer4/mummer), [prodigal](https://github.com/hyattpd/Prodigal), [aragorn](https://www.ansikte.se/ARAGORN/Downloads/), [idba](https://github.com/loneknightpy/idba), [crass](https://github.com/ctSkennerton/crass), [maxbin2](https://sourceforge.net/projects/maxbin2/), [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/), [samtools](https://www.htslib.org/download/), [bcftools](https://www.htslib.org/download/), [repeatscout](https://github.com/mmcco/RepeatScout), [genometools](http://genometools.org/pub/), [minced](https://github.com/ctSkennerton/minced), [recon](http://www.repeatmasker.org/RepeatModeler/), [hmmer](http://hmmer.org/download.html), [raxml](https://github.com/stamatak/standard-RAxML), [pullseq](https://github.com/bcthomas/pullseq), [bedtools2](https://github.com/arq5x/bedtools2), [mcl](https://aur.archlinux.org/packages/mcl/), [cdhit](https://github.com/weizhongli/cdhit)
+>[mafft](https://mafft.cbrc.jp/alignment/software/), [mummer](https://github.com/mummer4/mummer), [prodigal](https://github.com/hyattpd/Prodigal), [aragorn](https://www.ansikte.se/ARAGORN/Downloads/), [idba](https://github.com/loneknightpy/idba), [crass](https://github.com/ctSkennerton/crass), [maxbin2](https://sourceforge.net/projects/maxbin2/), [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/), [samtools](https://www.htslib.org/download/), [bcftools](https://www.htslib.org/download/), [repeatscout](https://github.com/mmcco/RepeatScout), [genometools](http://genometools.org/pub/), [minced](https://github.com/ctSkennerton/minced), [recon](http://www.repeatmasker.org/RepeatModeler/), [hmmer](http://hmmer.org/download.html), [raxml](https://github.com/stamatak/standard-RAxML), [pullseq](https://github.com/bcthomas/pullseq), [bedtools2](https://github.com/arq5x/bedtools2), [mcl](https://www.micans.org/mcl/), [cdhit](https://github.com/weizhongli/cdhit)
 
 If the program is on a project page, we need to use `wget` and `tar` to obtain and unpack the code, as above. If the program has a github page, the first step consists of:
 
@@ -40,7 +40,7 @@ Finally, the executable programs are transferred to their final destination. For
 
 4. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs fall into this category:
 
->checkm, gtdbtk, irep, drep, instrain, concoct, vamb, eukrep, virsorter2, cutadapt, flye, minpath
+>[checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [iRep](https://github.com/christophertbrown/iRep), [drep](https://drep.readthedocs.io/en/latest/installation.html), [instrain](https://github.com/MrOlm/instrain), [concoct](https://github.com/BinPro/CONCOCT), [vamb](https://github.com/RasmussenLab/vamb), [EukRep](https://github.com/patrickwest/EukRep), [virsorter2](https://github.com/jiarong/VirSorter2), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [flye](https://github.com/fenderglass/Flye/), [MinPath](https://github.com/mgtools/MinPath)
 
 First we create a virtual environment for the python programs, and activate it:
 
@@ -87,6 +87,7 @@ Finally, we install dada2 and quit R:
 `r>quit()`
 
 To install dastool:
+
 
 
 
