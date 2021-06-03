@@ -86,6 +86,7 @@ Finally, the executable programs are transferred to their final destination. For
 
 Notes:
 * **Mummer**: I had to follow a link in the issues to find a tarball with a configure script, creates .so files, requires setting LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib
+* **mcl**: Code is no longer compatible with current compilers. I'm using a version I compiled many years ago.
 
 5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs include python scripts:
 
