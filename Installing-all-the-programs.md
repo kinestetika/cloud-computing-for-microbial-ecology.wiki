@@ -214,8 +214,8 @@ PATH=$PATH:$BIOINF_PREFIX/ribosomal/mothur
 PATH=$PATH:$BIOINF_PREFIX/ribosomal/metaamp/bin  
 PATH=$PATH:$BIOINF_PREFIX/annotate/prokka/bin  
 PATH=$PATH:$BIOINF_PREFIX/annotate/metaerg/bin  
-PATH=$PATH:$BIOINF_PREFIX/perl/bin  
-export PATH  
+PATH=$PATH:$BIOINF_PREFIX/perl/bin   
+export PATH   
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib  
 export MAFFT_BINARIES=$BIOINF_PREFIX/align/mafft-7.475-with-extensions/binaries  
 export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/  
