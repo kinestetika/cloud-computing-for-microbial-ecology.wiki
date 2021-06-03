@@ -4,7 +4,7 @@ My hope is that we will be able to share the installed programs as a community r
 
 ## Cookbook
 
-1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here. After installing everything, my `/bio/bin` folder looks like this:
+1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here. After installing everything, my `/bio/bin` folder looks like this (list created with `du -d 1 -c -h /bio/bin`):
 ***
 297M	./util
 
@@ -293,15 +293,10 @@ PATH=$PATH:$BIOINF_PREFIX/perl/bin
 
 export PATH
 
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib
-
-export MAFFT_BINARIES=$BIOINF_PREFIX/align/mafft-7.475-with-extensions/binaries
-
-export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/
-
-export PHYLOFLASH_DBHOME=/bio/databases/silva/latest
-
-export PERL5LIB=/bio/bin/perl:$PERL5LIB
-
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib  
+export MAFFT_BINARIES=$BIOINF_PREFIX/align/mafft-7.475-with-extensions/binaries  
+export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/  
+export PHYLOFLASH_DBHOME=/bio/databases/silva/latest  
+export PERL5LIB=/bio/bin/perl:$PERL5LIB  
 export R_LIBS=/bio/bin/r:$R_LIBS
 ***
