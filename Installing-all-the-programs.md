@@ -62,12 +62,13 @@ Now, we can install the programs using `pip`. Many python programs depend on cer
 
 5. **R programs**
 
-6. **perl programs.** From our list, the following programs fall into this category:
+6. **Perl programs.** From our list, the following programs fall into this category:
 
 >ANIcalculator, prokka, metaerg, prothint, metaamp, repeatmasker, phyloflash, 
 
-Perl programs and libraries can be tricky to install.  
+Together, these programs need the following libraries:
 
  
- 
+
+The Perl libraries needed by these programs can be tricky to install in a custom location. The steps I took consisted of:
 
