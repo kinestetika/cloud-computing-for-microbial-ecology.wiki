@@ -73,25 +73,34 @@ Together, these programs need the following libraries:
 First we create a folder for the R libraries, set the environment variable to tell R where its libraries are, and start R:
 
 `cloud>cd /bio/bin`
+
 `cloud>mkdir r`
+
 `cloud>export R_LIBS=/bio/bin/r`
+
 `cloud>R`
 
-Then, we install the libraries:
+Then, we install the libraries (note that the libraries will get compiled during installation):
 
 `r>install.packages(c("genoPlotR", "data.table", "doMC", "ggplot2", "optparse", "seqinr", "tibble", "bioconductor"))`
  
 Finally, we install dada2 and quit R:
 
-`r>BiocManager::install("dada2")`
+`r>BiocManager::install("dada2", lib ="/bio/bin/r")`
+
 `r>quit()`
 
-To install dastool:
+To install the dastool R libraries (note that download link may change if a newer version gets published):
 
+`cloud>wget https://github.com/cmks/DAS_Tool/archive/refs/tags/1.1.2.tar.gz`
 
+`cloud>tar -zxf 1.1.2.tar.gz`
 
+`cloud>cd DAS_Tool-1.1.2/`
 
-6. **Perl programs.** From our list, the following programs fall into this category:
+`cloud>R CMD INSTALL ./package/DASTool_1.1.2.tar.gz`
+
+6. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs fall into this category:
 
 >[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [prokka](https://github.com/tseemann/prokka), [metaerg](https://github.com/xiaoli-dong/metaerg), [prothint](https://github.com/gatech-genemark/ProtHint), [metaamp](https://github.com/xiaoli-dong/metaamp), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [phyloflash](https://github.com/HRGV/phyloFlash/releases)
 
@@ -110,3 +119,23 @@ This initializes the perl library manager. Accept all default options. When done
 To let Perl know where it can find its libraries, we can use an environment variable:
 
 `cloud>export PERL5LIB=/bio/bin/perl`
+
+7. **Java programs.** From our list, the following contain java code:
+
+> [bbmap](https://sourceforge.net/projects/bbmap/), [fastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [minced}(https://github.com/ctSkennerton/minced)
+
+The installation of these programs consists of downloading (with `wqet` or `git`), unpacking (with `tat`) and adding the directories to $PATH.
+
+8. **Setting the environment variables, including $PATH**. We need to make sure the system is able to find all our programs and libraries by setting some environment variables. For my installation, I created a file, `/bio/bin/profile` which sets the PATH and all other variables. After logging in and mounting the disk with all the programs at `/bio/bin`, I can now make the programs available by running:
+
+`cloud>source /bio/bin/profile`
+
+When you want to use the python programs - which remain hidden in their virtual environment for now, you need to activate the environment with:
+
+`cloud>source /bio/bin/python_env/bin/activate`
+
+This command will also add `/bio/bin/python_env/bin` to the PATH. When you're done:
+
+`(python_env) cloud>deactivate`
+
+Note that some non-python programs, such as `metaerg` depend on python programs (`minpath` in this case), so you do need to activate the python environment, even though `metaerg` is not a python program itself.
