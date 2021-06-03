@@ -4,9 +4,54 @@ My hope is that we will be able to share the installed programs as a community r
 
 ## Cookbook
 
-1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies".  
+1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here. After installing everything, my `/bio/bin` folder looks like this:
+***
+297M	./util
+42M	./align
+39M	./perl
+1.3G	./nanopore
+535M	./analysis
+314M	./r
+5.5G	./repeats
+274M	./binning
+939M	./annotate
+390M	./map
+437M	./assembly
+776M	./search
+2.7G	./python_env
+243M	./fastq
+90M	./trees
+246M	./ribosomal
+14G	.
+14G	total
+***
 
-2. **Compiled programs - precompiled binaries.** The installation of these programs simply consists of downloading the program and putting the file or folder in the right place. From our list, the following programs fall into this category:
+2. **Create the disk and mount it**. The current installation takes up 14Gb (see above). On google cloud, we can start by using the SDK to create a 20Gb disk and attach it our arch-linux compute instance:
+
+`>gcloud compute disks create bio-bin --size 20 --type pd-standard`
+`>gcloud compute instances attach-disk arch-image --disk bio-bin`
+
+After logging into the cloud server with ssh, we can check out if we can see the disk:
+
+`gcloud>lsblk`
+
+If all went well, the disk has appeared as `/dev/sdb`. It first needs to be formatted:
+
+`gcloud>sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdb`  
+
+Then, we can create our folder `/bio/bin`, use it to mount the new disk, and give ourself permission to use write it:
+
+`gcloud>sudo mkdir /bio`
+
+`gcloud>sudo mkdir /bio/bin`
+
+`gcloud>sudo mount -o discard,defaults /dev/sdb /bio/bin
+
+`gcloud>sudo chmod -R a+wX /bio/bin
+
+Now we're ready to install the programs.
+
+3. **Compiled programs - precompiled binaries.** The installation of these programs simply consists of downloading the program and putting the file or folder in the right place. From our list, the following programs fall into this category:
 
 >[fasttree](https://microbesonline.org/fasttree/#Install), [pplacer](https://github.com/matsen/pplacer), [usearch](https://drive5.com/usearch/download.html), [diamond](https://github.com/bbuchfink/diamond), [ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2), [uchime](https://drive5.com/uchime/uchime_download.html), [vsearch](https://github.com/torognes/vsearch), [tandem repeat finder](http://tandem.bu.edu/trf/trf.html), [guppy](), [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software), [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/), [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download), [spades](https://github.com/ablab/spades#sec2.1), [megahit](https://github.com/voutcn/megahit), [mash](https://github.com/marbl/Mash), [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html), [clustalo](http://www.clustal.org/omega/), [muscle](https://www.drive5.com/muscle/downloads.htm)
 
@@ -18,7 +63,7 @@ A typical procedure consists of going to website of the program, copying the dow
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
 
-3. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
+4. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
 
 >[mafft](https://mafft.cbrc.jp/alignment/software/), [mummer](https://github.com/mummer4/mummer), [prodigal](https://github.com/hyattpd/Prodigal), [aragorn](https://www.ansikte.se/ARAGORN/Downloads/), [idba](https://github.com/loneknightpy/idba), [crass](https://github.com/ctSkennerton/crass), [maxbin2](https://sourceforge.net/projects/maxbin2/), [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/), [samtools](https://www.htslib.org/download/), [bcftools](https://www.htslib.org/download/), [repeatscout](https://github.com/mmcco/RepeatScout), [genometools](http://genometools.org/pub/), [minced](https://github.com/ctSkennerton/minced), [recon](http://www.repeatmasker.org/RepeatModeler/), [hmmer](http://hmmer.org/download.html), [raxml](https://github.com/stamatak/standard-RAxML), [pullseq](https://github.com/bcthomas/pullseq), [bedtools2](https://github.com/arq5x/bedtools2), [mcl](https://www.micans.org/mcl/), [cdhit](https://github.com/weizhongli/cdhit)
 
@@ -38,7 +83,7 @@ Finally, the executable programs are transferred to their final destination. For
 
 `cloud>make install --PREFIX=/bio/bin`
 
-4. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs fall into this category:
+5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs fall into this category:
 
 >[checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [iRep](https://github.com/christophertbrown/iRep), [drep](https://drep.readthedocs.io/en/latest/installation.html), [instrain](https://github.com/MrOlm/instrain), [concoct](https://github.com/BinPro/CONCOCT), [vamb](https://github.com/RasmussenLab/vamb), [EukRep](https://github.com/patrickwest/EukRep), [virsorter2](https://github.com/jiarong/VirSorter2), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [flye](https://github.com/fenderglass/Flye/), [MinPath](https://github.com/mgtools/MinPath)
 
@@ -62,7 +107,7 @@ Now, we can install the programs using `pip`. Many python programs depend on cer
 
 Note that for simplicity, I have all python programs in the same virtual environment.
 
-5. **R programs**. R programs are scripts that do not need compilation during install. Like Python scripts, they are generally easy to install. From our list, the following programs depend on R scripts:
+6. **R programs**. R programs are scripts that do not need compilation during install. Like Python scripts, they are generally easy to install. From our list, the following programs depend on R scripts:
 
 >[fastani](https://github.com/ParBLiSS/FastANI), [dastool](https://github.com/cmks/DAS_Tool), [dada2](https://benjjneb.github.io/dada2/index.html), [metaamp](https://github.com/xiaoli-dong/metaamp)
 
@@ -100,7 +145,7 @@ To install the dastool R libraries (note that download link may change if a newe
 
 `cloud>R CMD INSTALL ./package/DASTool_1.1.2.tar.gz`
 
-6. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs fall into this category:
+7. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs fall into this category:
 
 >[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [prokka](https://github.com/tseemann/prokka), [metaerg](https://github.com/xiaoli-dong/metaerg), [prothint](https://github.com/gatech-genemark/ProtHint), [metaamp](https://github.com/xiaoli-dong/metaamp), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [phyloflash](https://github.com/HRGV/phyloFlash/releases)
 
@@ -120,13 +165,13 @@ To let Perl know where it can find its libraries, we can use an environment vari
 
 `cloud>export PERL5LIB=/bio/bin/perl`
 
-7. **Java programs.** From our list, the following contain java code:
+8. **Java programs.** From our list, the following contain java code:
 
 > [bbmap](https://sourceforge.net/projects/bbmap/), [fastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [minced}(https://github.com/ctSkennerton/minced)
 
 The installation of these programs consists of downloading (with `wqet` or `git`), unpacking (with `tat`) and adding the directories to $PATH.
 
-8. **Setting the environment variables, including $PATH**. We need to make sure the system is able to find all our programs and libraries by setting some environment variables. For my installation, I created a file, `/bio/bin/profile` which sets the PATH and all other variables. After logging in and mounting the disk with all the programs at `/bio/bin`, I can now make the programs available by running:
+9. **Setting the environment variables, including $PATH**. We need to make sure the system is able to find all our programs and libraries by setting some environment variables. For my installation, I created a file, `/bio/bin/profile` which sets the PATH and all other variables. After logging in and mounting the disk with all the programs at `/bio/bin`, I can now make the programs available by running:
 
 `cloud>source /bio/bin/profile`
 
@@ -139,3 +184,61 @@ This command will also add `/bio/bin/python_env/bin` to the PATH. When you're do
 `(python_env) cloud>deactivate`
 
 Note that some non-python programs, such as `metaerg` depend on python programs (`minpath` in this case), so you do need to activate the python environment, even though `metaerg` is not a python program itself.
+
+The profile file looks as follows:
+
+***
+export BIOINF_PREFIX=/bio/bin
+
+PATH=$PATH:$BIOINF_PREFIX/align
+PATH=$PATH:$BIOINF_PREFIX/anaconda
+PATH=$PATH:$BIOINF_PREFIX/analysis
+PATH=$PATH:$BIOINF_PREFIX/analysis/mummer/bin
+PATH=$PATH:$BIOINF_PREFIX/analysis/MinPath/bin
+PATH=$PATH:$BIOINF_PREFIX/assembly
+PATH=$PATH:$BIOINF_PREFIX/assembly/megahit
+PATH=$PATH:$BIOINF_PREFIX/assembly/spades
+PATH=$PATH:$BIOINF_PREFIX/assembly/idba
+PATH=$PATH:$BIOINF_PREFIX/binning
+PATH=$PATH:$BIOINF_PREFIX/binning/metabat
+PATH=$PATH:$BIOINF_PREFIX/binning/DAS_Tool
+PATH=$PATH:$BIOINF_PREFIX/fastq
+PATH=$PATH:$BIOINF_PREFIX/fastq/FastQC
+PATH=$PATH:$BIOINF_PREFIX/fastq/sratoolkit
+PATH=$PATH:$BIOINF_PREFIX/map
+PATH=$PATH:$BIOINF_PREFIX/map/bbmap
+PATH=$PATH:$BIOINF_PREFIX/map/bowtie2
+PATH=$PATH:$BIOINF_PREFIX/map/bowtie
+PATH=$PATH:$BIOINF_PREFIX/map/samtools/bin
+PATH=$PATH:$BIOINF_PREFIX/map/bcftools/bin
+PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cpu
+PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cuda
+PATH=$PATH:$BIOINF_PREFIX/annotate
+PATH=$PATH:$BIOINF_PREFIX/repeats
+PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatMasker
+PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatModeler
+PATH=$PATH:$BIOINF_PREFIX/repeats/recon
+PATH=$PATH:$BIOINF_PREFIX/ribosomal
+PATH=$PATH:$BIOINF_PREFIX/ribosomal/phyloflash
+PATH=$PATH:$BIOINF_PREFIX/search
+PATH=$PATH:$BIOINF_PREFIX/search/blast
+PATH=$PATH:$BIOINF_PREFIX/search/hmmer
+PATH=$PATH:$BIOINF_PREFIX/trees
+PATH=$PATH:$BIOINF_PREFIX/util
+PATH=$PATH:$BIOINF_PREFIX/util/cd-hit
+PATH=$PATH:$BIOINF_PREFIX/util/bedtools2/bin
+PATH=$PATH:$BIOINF_PREFIX/ribosomal/mothur
+PATH=$PATH:$BIOINF_PREFIX/ribosomal/metaamp/bin
+PATH=$PATH:$BIOINF_PREFIX/annotate/prokka/bin
+PATH=$PATH:$BIOINF_PREFIX/annotate/metaerg/bin
+PATH=$PATH:$BIOINF_PREFIX/perl/bin
+
+export PATH
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib
+export MAFFT_BINARIES=$BIOINF_PREFIX/align/mafft-7.475-with-extensions/binaries
+export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/
+export PHYLOFLASH_DBHOME=/bio/databases/silva/latest
+export PERL5LIB=/bio/bin/perl:$PERL5LIB
+export R_LIBS=/bio/bin/r:$R_LIBS
+***
