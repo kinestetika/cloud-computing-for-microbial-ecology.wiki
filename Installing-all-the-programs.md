@@ -175,7 +175,7 @@ To let Perl know where it can find its libraries, we can use an environment vari
 
 8. **Java programs.** From our list, the following contain java code:
 
-> [bbmap](https://sourceforge.net/projects/bbmap/), [fastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [minced}(https://github.com/ctSkennerton/minced)
+> [bbmap](https://sourceforge.net/projects/bbmap/), [fastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [minced](https://github.com/ctSkennerton/minced)
 
 The installation of these programs consists of downloading (with `wqet` or `git`), unpacking (with `tat`) and adding the directories to $PATH.
 
