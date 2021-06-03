@@ -20,7 +20,7 @@ Then, you need to inspect the folder and copy the executable files to the /bio/b
 
 3. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
 
->mafft, mummer, prodigal, aragorn, idba, crass, maxbin2, bowtie, samtools, bcftools, repeatscout, genometools, minced, recon, hmmer, raxml, pullseq, bedtools2, mcl, cdhit
+>[mafft](https://mafft.cbrc.jp/alignment/software/), [mummer](https://github.com/mummer4/mummer), [prodigal](https://github.com/hyattpd/Prodigal), [aragorn](https://www.ansikte.se/ARAGORN/Downloads/), [idba](https://github.com/loneknightpy/idba), [crass](https://github.com/ctSkennerton/crass), [maxbin2](https://sourceforge.net/projects/maxbin2/), [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/), [samtools](https://www.htslib.org/download/), [bcftools](https://www.htslib.org/download/), [repeatscout](https://github.com/mmcco/RepeatScout), [genometools](http://genometools.org/pub/), [minced](https://github.com/ctSkennerton/minced), [recon](http://www.repeatmasker.org/RepeatModeler/), [hmmer](http://hmmer.org/download.html), [raxml](https://github.com/stamatak/standard-RAxML), [pullseq](https://github.com/bcthomas/pullseq), [bedtools2](https://github.com/arq5x/bedtools2), [mcl](https://aur.archlinux.org/packages/mcl/), [cdhit](https://github.com/weizhongli/cdhit)
 
 If the program is on a project page, we need to use `wget` and `tar` to obtain and unpack the code, as above. If the program has a github page, the first step consists of:
 
