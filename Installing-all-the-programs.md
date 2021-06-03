@@ -59,7 +59,7 @@ A typical procedure consists of going to website of the program, copying the dow
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
 
-Notes:
+**Notes:**
 * **Guppy** can be downloaded from the nanopore community website - after that, transfer it to your cloud server using `scp`.
 
 4. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
@@ -86,9 +86,10 @@ Notes:
 * **Mummer**: I had to follow a link in the issues to find a tarball with a configure script, creates .so files, requires setting LD_LIBRARY_PATH
 
 
+
 5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs fall into this category:
 
->[checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [iRep](https://github.com/christophertbrown/iRep), [drep](https://drep.readthedocs.io/en/latest/installation.html), [instrain](https://github.com/MrOlm/instrain), [concoct](https://github.com/BinPro/CONCOCT), [vamb](https://github.com/RasmussenLab/vamb), [EukRep](https://github.com/patrickwest/EukRep), [virsorter2](https://github.com/jiarong/VirSorter2), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [flye](https://github.com/fenderglass/Flye/), [MinPath](https://github.com/mgtools/MinPath)
+>[checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [concoct](https://github.com/BinPro/CONCOCT), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [drep](https://drep.readthedocs.io/en/latest/installation.html), [EukRep](https://github.com/patrickwest/EukRep), [flye](https://github.com/fenderglass/Flye/), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [instrain](https://github.com/MrOlm/instrain), [iRep](https://github.com/christophertbrown/iRep), [MinPath](https://github.com/mgtools/MinPath), [vamb](https://github.com/RasmussenLab/vamb), [virsorter2](https://github.com/jiarong/VirSorter2) 
 
 First we create a virtual environment for the python programs, and activate it:
 
@@ -104,6 +105,10 @@ Now, we can install the programs using `pip`. Many python programs depend on cer
 `(python_env) cloud>pip3 install checkm-genome`
 
 Note that for simplicity, I have all python programs in the same virtual environment.
+
+**Notes:**
+* **MinPath**: You need to delete the first line of `MinPath.py` with `nano`. Then, you need to make the file excutable (`chmod a+x MinPath.py`) and copy everything in the installation folder into `/bio/bin/python_env/bin`.
+
 
 6. **R programs**. R programs are scripts that do not need compilation during install. Like Python scripts, they are generally easy to install. From our list, the following programs depend on R scripts:
 
