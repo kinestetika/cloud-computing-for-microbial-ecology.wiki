@@ -68,7 +68,16 @@ Now, we can install the programs using `pip`. Many python programs depend on cer
 
 Together, these programs need the following libraries:
 
+>Time::Piece XML::Simple Digest::MD5 Bio::Perl Archive::Extract Bio::DB::EUtilities DBD::SQLite DBI File::Copy::Recursive HTML::Entities LWP::Protocol::https SWISS::Entry SWISS::KW LWP::Simple FindBin JSON Number::Format Statistics::Descriptive File::Slurp MCE::Mutex threads YAML Thread::Queue Math::Utils
  
-
 The Perl libraries needed by these programs can be tricky to install in a custom location. The steps I took consisted of:
 
+`cloud>cpan`
+
+This initializes the perl library manager. Accept all default options. When done, you need to log in and out. After this, you can install the libraries to a custom location using [cpanm](https://metacpan.org/pod/distribution/App-cpanminus/bin/cpanm):
+
+`cloud>cpanm --force --local-lib-contained /bio/bin/perl Time::Piece XML::Simple Digest::MD5 Bio::Perl Archive::Extract Bio::DB::EUtilities DBD::SQLite DBI File::Copy::Recursive HTML::Entities LWP::Protocol::https SWISS::Entry SWISS::KW LWP::Simple FindBin JSON Number::Format Statistics::Descriptive File::Slurp MCE::Mutex threads YAML Thread::Queue Math::Utils`
+
+To let Perl know where it can find its libraries, we can use an environment variable:
+
+`cloud>export PERL5LIB=/bio/bin/perl`
