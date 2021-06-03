@@ -6,24 +6,24 @@ My hope is that we will be able to share the installed programs as a community r
 
 1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here. After installing everything, my `/bio/bin` folder looks like this (list created with `du -d 1 -c -h /bio/bin`):
 ***
-297M	./util  
-42M	./align  
-39M	./perl  
-1.3G	./nanopore  
-535M	./analysis  
-314M	./r  
-5.5G	./repeats  
-274M	./binning  
-939M	./annotate  
-390M	./map  
-437M	./assembly  
-776M	./search  
-2.7G	./python_env  
-243M	./fastq  
-90M	./trees  
-246M	./ribosomal  
-14G	.  
-14G	total
+`297M	./util`  
+`42M	./align`  
+`39M	./perl`  
+`1.3G	./nanopore`  
+`535M	./analysis`  
+`314M	./r`  
+`5.5G	./repeats`  
+`274M	./binning`  
+`939M	./annotate`  
+`390M	./map`  
+`437M	./assembly`  
+`776M	./search`  
+`2.7G	./python_env`  
+`243M	./fastq`  
+`90M	./trees`  
+`246M	./ribosomal`  
+`14G	.`  
+`14G	total`
 ***
 
 2. **Create the disk and mount it**. The current installation takes up 14Gb (see above). On google cloud, we can start by using the SDK to create a 20Gb disk and attach it our arch-linux compute instance:
