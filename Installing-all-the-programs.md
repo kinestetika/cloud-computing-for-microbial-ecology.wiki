@@ -7,22 +7,39 @@ My hope is that we will be able to share the installed programs as a community r
 1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here. After installing everything, my `/bio/bin` folder looks like this:
 ***
 297M	./util
+
 42M	./align
+
 39M	./perl
+
 1.3G	./nanopore
+
 535M	./analysis
+
 314M	./r
+
 5.5G	./repeats
+
 274M	./binning
+
 939M	./annotate
+
 390M	./map
+
 437M	./assembly
+
 776M	./search
+
 2.7G	./python_env
+
 243M	./fastq
+
 90M	./trees
+
 246M	./ribosomal
+
 14G	.
+
 14G	total
 ***
 
@@ -191,54 +208,100 @@ The profile file looks as follows:
 export BIOINF_PREFIX=/bio/bin
 
 PATH=$PATH:$BIOINF_PREFIX/align
+
 PATH=$PATH:$BIOINF_PREFIX/anaconda
+
 PATH=$PATH:$BIOINF_PREFIX/analysis
+
 PATH=$PATH:$BIOINF_PREFIX/analysis/mummer/bin
+
 PATH=$PATH:$BIOINF_PREFIX/analysis/MinPath/bin
+
 PATH=$PATH:$BIOINF_PREFIX/assembly
+
 PATH=$PATH:$BIOINF_PREFIX/assembly/megahit
+
 PATH=$PATH:$BIOINF_PREFIX/assembly/spades
+
 PATH=$PATH:$BIOINF_PREFIX/assembly/idba
+
 PATH=$PATH:$BIOINF_PREFIX/binning
+
 PATH=$PATH:$BIOINF_PREFIX/binning/metabat
+
 PATH=$PATH:$BIOINF_PREFIX/binning/DAS_Tool
+
 PATH=$PATH:$BIOINF_PREFIX/fastq
+
 PATH=$PATH:$BIOINF_PREFIX/fastq/FastQC
+
 PATH=$PATH:$BIOINF_PREFIX/fastq/sratoolkit
+
 PATH=$PATH:$BIOINF_PREFIX/map
+
 PATH=$PATH:$BIOINF_PREFIX/map/bbmap
+
 PATH=$PATH:$BIOINF_PREFIX/map/bowtie2
+
 PATH=$PATH:$BIOINF_PREFIX/map/bowtie
+
 PATH=$PATH:$BIOINF_PREFIX/map/samtools/bin
+
 PATH=$PATH:$BIOINF_PREFIX/map/bcftools/bin
+
 PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cpu
+
 PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cuda
+
 PATH=$PATH:$BIOINF_PREFIX/annotate
+
 PATH=$PATH:$BIOINF_PREFIX/repeats
+
 PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatMasker
+
 PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatModeler
+
 PATH=$PATH:$BIOINF_PREFIX/repeats/recon
+
 PATH=$PATH:$BIOINF_PREFIX/ribosomal
+
 PATH=$PATH:$BIOINF_PREFIX/ribosomal/phyloflash
+
 PATH=$PATH:$BIOINF_PREFIX/search
+
 PATH=$PATH:$BIOINF_PREFIX/search/blast
+
 PATH=$PATH:$BIOINF_PREFIX/search/hmmer
+
 PATH=$PATH:$BIOINF_PREFIX/trees
+
 PATH=$PATH:$BIOINF_PREFIX/util
+
 PATH=$PATH:$BIOINF_PREFIX/util/cd-hit
+
 PATH=$PATH:$BIOINF_PREFIX/util/bedtools2/bin
+
 PATH=$PATH:$BIOINF_PREFIX/ribosomal/mothur
+
 PATH=$PATH:$BIOINF_PREFIX/ribosomal/metaamp/bin
+
 PATH=$PATH:$BIOINF_PREFIX/annotate/prokka/bin
+
 PATH=$PATH:$BIOINF_PREFIX/annotate/metaerg/bin
+
 PATH=$PATH:$BIOINF_PREFIX/perl/bin
 
 export PATH
 
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib
+
 export MAFFT_BINARIES=$BIOINF_PREFIX/align/mafft-7.475-with-extensions/binaries
+
 export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/
+
 export PHYLOFLASH_DBHOME=/bio/databases/silva/latest
+
 export PERL5LIB=/bio/bin/perl:$PERL5LIB
+
 export R_LIBS=/bio/bin/r:$R_LIBS
 ***
