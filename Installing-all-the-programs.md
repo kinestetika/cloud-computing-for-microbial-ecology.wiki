@@ -50,7 +50,7 @@ Now we're ready to install the programs.
 
 3. **Compiled programs - precompiled binaries.** The installation of these programs simply consists of downloading the program and putting the file or folder in the right place. From our list, the following programs fall into this category:
 
->[bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [clustalo](http://www.clustal.org/omega/), [diamond](https://github.com/bbuchfink/diamond), [fasttree](https://microbesonline.org/fasttree/#Install), [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download), [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html), [guppy](https://community.nanoporetech.com), [megahit](https://github.com/voutcn/megahit), [mash](https://github.com/marbl/Mash), [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/), [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2), [muscle](https://www.drive5.com/muscle/downloads.htm)[ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [pplacer](https://github.com/matsen/pplacer), [spades](https://github.com/ablab/spades#sec2.1), [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software), [tandem repeat finder](http://tandem.bu.edu/trf/trf.html), [uchime](https://drive5.com/uchime/uchime_download.html), [usearch](https://drive5.com/usearch/download.html), [vsearch](https://github.com/torognes/vsearch)
+>[bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [clustalo](http://www.clustal.org/omega/), [diamond](https://github.com/bbuchfink/diamond), [fasttree](https://microbesonline.org/fasttree/#Install), [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download), [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html), [guppy](https://community.nanoporetech.com), [megahit](https://github.com/voutcn/megahit), [mash](https://github.com/marbl/Mash), [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/), [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2), [muscle](https://www.drive5.com/muscle/downloads.htm), [ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [pplacer](https://github.com/matsen/pplacer), [spades](https://github.com/ablab/spades#sec2.1), [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software), [tandem repeat finder](http://tandem.bu.edu/trf/trf.html), [uchime](https://drive5.com/uchime/uchime_download.html), [usearch](https://drive5.com/usearch/download.html), [vsearch](https://github.com/torognes/vsearch)
 
 A typical procedure consists of going to website of the program, copying the download link for the binary matching our operating system (linux/unix 64 bits i86), and typing:
 
@@ -59,9 +59,12 @@ A typical procedure consists of going to website of the program, copying the dow
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
 
+Notes:
+* **Guppy** can be downloaded from the nanopore community website - after that, transfer it to your cloud server using `scp`.
+
 4. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
 
->[mafft](https://mafft.cbrc.jp/alignment/software/), [mummer](https://github.com/mummer4/mummer), [prodigal](https://github.com/hyattpd/Prodigal), [aragorn](https://www.ansikte.se/ARAGORN/Downloads/), [idba](https://github.com/loneknightpy/idba), [crass](https://github.com/ctSkennerton/crass), [maxbin2](https://sourceforge.net/projects/maxbin2/), [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/), [samtools](https://www.htslib.org/download/), [bcftools](https://www.htslib.org/download/), [repeatscout](https://github.com/mmcco/RepeatScout), [genometools](http://genometools.org/pub/), [minced](https://github.com/ctSkennerton/minced), [recon](http://www.repeatmasker.org/RepeatModeler/), [hmmer](http://hmmer.org/download.html), [raxml](https://github.com/stamatak/standard-RAxML), [pullseq](https://github.com/bcthomas/pullseq), [bedtools2](https://github.com/arq5x/bedtools2), [mcl](https://www.micans.org/mcl/), [cdhit](https://github.com/weizhongli/cdhit)
+>[aragorn](https://www.ansikte.se/ARAGORN/Downloads/), [bcftools](https://www.htslib.org/download/), [bedtools2](https://github.com/arq5x/bedtools2), [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/), [cdhit](https://github.com/weizhongli/cdhit), [crass](https://github.com/ctSkennerton/crass), [genometools](http://genometools.org/pub/), [hmmer](http://hmmer.org/download.html), [idba](https://github.com/loneknightpy/idba), [mafft](https://mafft.cbrc.jp/alignment/software/), [maxbin2](https://sourceforge.net/projects/maxbin2/), [mcl](https://www.micans.org/mcl/), [minced](https://github.com/ctSkennerton/minced), [mummer](https://github.com/mummer4/mummer), [prodigal](https://github.com/hyattpd/Prodigal), [pullseq](https://github.com/bcthomas/pullseq), [raxml](https://github.com/stamatak/standard-RAxML), [recon](http://www.repeatmasker.org/RepeatModeler/), [repeatscout](https://github.com/mmcco/RepeatScout), [samtools](https://www.htslib.org/download/)
 
 If the program is on a project page, we need to use `wget` and `tar` to obtain and unpack the code, as above. If the program has a github page, the first step consists of:
 
@@ -78,6 +81,10 @@ Usually, compilation is next:
 Finally, the executable programs are transferred to their final destination. For this, we will want to point the install script to our custom folder, `/bio/bin`, usually by using the PREFIX parameter:
 
 `cloud>make install --PREFIX=/bio/bin`
+
+Notes:
+* **Mummer**: I had to follow a link in the issues to find a tarball with a configure script, creates .so files, requires setting LD_LIBRARY_PATH
+
 
 5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs fall into this category:
 
