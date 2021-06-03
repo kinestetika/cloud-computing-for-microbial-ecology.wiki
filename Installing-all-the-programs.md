@@ -200,7 +200,6 @@ The profile file looks as follows:
 `PATH=$PATH:$BIOINF_PREFIX/anaconda`  
 `PATH=$PATH:$BIOINF_PREFIX/analysis`  
 `PATH=$PATH:$BIOINF_PREFIX/analysis/mummer/bin`  
-`PATH=$PATH:$BIOINF_PREFIX/analysis/MinPath/bin`  
 `PATH=$PATH:$BIOINF_PREFIX/annotate/prothint/bin`  
 `PATH=$PATH:$BIOINF_PREFIX/assembly`  
 `PATH=$PATH:$BIOINF_PREFIX/assembly/megahit`  
