@@ -93,7 +93,7 @@ To install dastool:
 
 6. **Perl programs.** From our list, the following programs fall into this category:
 
->ANIcalculator, prokka, metaerg, prothint, metaamp, repeatmasker, phyloflash
+>[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [prokka](https://github.com/tseemann/prokka), [metaerg](https://github.com/xiaoli-dong/metaerg), [prothint](https://github.com/gatech-genemark/ProtHint), [metaamp](https://github.com/xiaoli-dong/metaamp), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [phyloflash](https://github.com/HRGV/phyloFlash/releases)
 
 Together, these programs need the following libraries:
 
