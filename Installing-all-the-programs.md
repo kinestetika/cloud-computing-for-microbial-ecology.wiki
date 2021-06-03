@@ -61,6 +61,7 @@ Then, you need to inspect the folder and copy the executable files to the /bio/b
 
 **Notes:**
 * **Guppy** can be downloaded from the nanopore community website - after that, transfer it to your cloud server using `scp`.
+* **Mother** You need to choose the "noreadline" version.  
 
 4. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
 
@@ -83,9 +84,7 @@ Finally, the executable programs are transferred to their final destination. For
 `cloud>make install --PREFIX=/bio/bin`
 
 Notes:
-* **Mummer**: I had to follow a link in the issues to find a tarball with a configure script, creates .so files, requires setting LD_LIBRARY_PATH
-
-
+* **Mummer**: I had to follow a link in the issues to find a tarball with a configure script, creates .so files, requires setting LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib
 
 5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs include python scripts:
 
@@ -107,6 +106,7 @@ Now, we can install the programs using `pip`. Many python programs depend on cer
 Note that for simplicity, I have all python programs in the same virtual environment.
 
 **Notes:**
+* **Concoct**: To install its dependencies you need to first clone the git archive, cd into the folder and run `pip install -r requirements.txt`. Then: `'python setup.py install`.
 * **MinPath**: You need to delete the first line of `MinPath.py` with `nano`. Then, you need to make the file excutable (`chmod a+x MinPath.py`) and copy everything in the installation folder into `/bio/bin/python_env/bin`.
 
 
@@ -143,7 +143,7 @@ To install the dastool R libraries (note that download link may change if a newe
 
 7. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs include perl scripts:
 
->[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [prokka](https://github.com/tseemann/prokka), [metaerg](https://github.com/xiaoli-dong/metaerg), [prothint](https://github.com/gatech-genemark/ProtHint), [metaamp](https://github.com/xiaoli-dong/metaamp), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [phyloflash](https://github.com/HRGV/phyloFlash/releases)
+>[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [metaamp](https://github.com/xiaoli-dong/metaamp), [metaerg](https://github.com/xiaoli-dong/metaerg), [phyloflash](https://github.com/HRGV/phyloFlash/releases), [prokka](https://github.com/tseemann/prokka), [prothint](https://github.com/gatech-genemark/ProtHint), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [repatmodeller](http://www.repeatmasker.org/RepeatModeler/)
 
 Together, these programs need the following libraries:
 
@@ -168,6 +168,9 @@ Unfortunately, the two [Swissknife](http://swissknife.sourceforge.net/) modules 
 To let Perl know where it can find its libraries, we can use an environment variable:
 
 `cloud>export PERL5LIB=/bio/bin/perl`
+
+**Notes**
+* **RepeatModeller** includes RMBlast, a patch to NCBI blast that needs to be compiled from source.
 
 8. **Java programs.** From our list, the following contain java code:
 
@@ -198,6 +201,7 @@ The profile file looks as follows:
 `PATH=$PATH:$BIOINF_PREFIX/analysis`  
 `PATH=$PATH:$BIOINF_PREFIX/analysis/mummer/bin`  
 `PATH=$PATH:$BIOINF_PREFIX/analysis/MinPath/bin`  
+`PATH=$PATH:$BIOINF_PREFIX/annotate/prothint/bin`  
 `PATH=$PATH:$BIOINF_PREFIX/assembly`  
 `PATH=$PATH:$BIOINF_PREFIX/assembly/megahit`  
 `PATH=$PATH:$BIOINF_PREFIX/assembly/spades`  
