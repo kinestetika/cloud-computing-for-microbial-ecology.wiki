@@ -62,6 +62,7 @@ Then, you need to inspect the folder and copy the executable files to the /bio/b
 **Notes:**
 * **Guppy** can be downloaded from the nanopore community website - after that, transfer it to your cloud server using `scp`.
 * **Mother** You need to choose the "noreadline" version.  
+* **FastTee** You need the multithreaded version with SSE and OpenMP 
 
 4. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
 
