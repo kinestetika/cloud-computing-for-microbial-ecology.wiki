@@ -50,7 +50,7 @@ Now we're ready to install the programs.
 
 3. **Compiled programs - precompiled binaries.** The installation of these programs simply consists of downloading the program and putting the file or folder in the right place. From our list, the following programs fall into this category:
 
->[fasttree](https://microbesonline.org/fasttree/#Install), [pplacer](https://github.com/matsen/pplacer), [usearch](https://drive5.com/usearch/download.html), [diamond](https://github.com/bbuchfink/diamond), [ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2), [uchime](https://drive5.com/uchime/uchime_download.html), [vsearch](https://github.com/torognes/vsearch), [tandem repeat finder](http://tandem.bu.edu/trf/trf.html), [guppy](), [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software), [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/), [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download), [spades](https://github.com/ablab/spades#sec2.1), [megahit](https://github.com/voutcn/megahit), [mash](https://github.com/marbl/Mash), [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html), [clustalo](http://www.clustal.org/omega/), [muscle](https://www.drive5.com/muscle/downloads.htm)
+>[bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [clustalo](http://www.clustal.org/omega/), [diamond](https://github.com/bbuchfink/diamond), [fasttree](https://microbesonline.org/fasttree/#Install), [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download), [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html), [guppy](https://community.nanoporetech.com), [megahit](https://github.com/voutcn/megahit), [mash](https://github.com/marbl/Mash), [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/), [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2), [muscle](https://www.drive5.com/muscle/downloads.htm)[ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [pplacer](https://github.com/matsen/pplacer), [spades](https://github.com/ablab/spades#sec2.1), [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software), [tandem repeat finder](http://tandem.bu.edu/trf/trf.html), [uchime](https://drive5.com/uchime/uchime_download.html), [usearch](https://drive5.com/usearch/download.html), [vsearch](https://github.com/torognes/vsearch)
 
 A typical procedure consists of going to website of the program, copying the download link for the binary matching our operating system (linux/unix 64 bits i86), and typing:
 
@@ -135,7 +135,7 @@ To install the dastool R libraries (note that download link may change if a newe
 
 Together, these programs need the following libraries:
 
->Time::Piece XML::Simple Digest::MD5 Bio::Perl Archive::Extract Bio::DB::EUtilities DBD::SQLite DBI File::Copy::Recursive HTML::Entities LWP::Protocol::https SWISS::Entry SWISS::KW LWP::Simple FindBin JSON Number::Format Statistics::Descriptive File::Slurp MCE::Mutex threads YAML Thread::Queue Math::Utils
+>Time::Piece XML::Simple Digest::MD5 Bio::Perl Archive::Extract Bio::DB::EUtilities DBD::SQLite DBI File::Copy::Recursive HTML::Entities LWP::Protocol::https SWISS::Entry SWISS::KW LWP::Simple FindBin JSON Number::Format Statistics::Descriptive File::Slurp MCE::Mutex threads YAML Thread::Queue Math::Utils SWISS::Entry SWISS::KW
  
 The Perl libraries needed by these programs can be tricky to install in a custom location. The steps I took consisted of:
 
@@ -144,6 +144,14 @@ The Perl libraries needed by these programs can be tricky to install in a custom
 This initializes the perl library manager. Accept all default options. When done, you need to log in and out. After this, you can install the libraries to a custom location using [cpanm](https://metacpan.org/pod/distribution/App-cpanminus/bin/cpanm):
 
 `cloud>cpanm --force --local-lib-contained /bio/bin/perl Time::Piece XML::Simple Digest::MD5 Bio::Perl Archive::Extract Bio::DB::EUtilities DBD::SQLite DBI File::Copy::Recursive HTML::Entities LWP::Protocol::https SWISS::Entry SWISS::KW LWP::Simple FindBin JSON Number::Format Statistics::Descriptive File::Slurp MCE::Mutex threads YAML Thread::Queue Math::Utils`
+
+Unfortunately, the two [Swissknife](http://swissknife.sourceforge.net/) modules are not in cpan. To install them:
+
+`gcloud>wget https://sourceforge.net/projects/swissknife/files/latest/download`  
+`gcloud>tar -zxf download`  
+`gcloud>cd swissknife_1.80`  
+`gcloud>perl Makefile.PL`
+`gcloud>cp lib/SWISS /bio/bin/perl/lib/perl5`
 
 To let Perl know where it can find its libraries, we can use an environment variable:
 
