@@ -4,11 +4,11 @@ My hope is that we will be able to share the installed programs as a community r
 
 ## Cookbook
 
-1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**.
+1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies".  
 
 2. **Compiled programs - precompiled binaries.** The installation of these programs simply consists of downloading the program and putting the file or folder in the right place. From our list, the following programs fall into this category:
 
->fasttree, pplacer, usearch, diamond, ncbi blast, mothur, uchime, vsearch, tandem repeat finder, guppy, bowtie2, sratoolkit, metabat, fraggenescan, spades, megahit, mash, gblocks, clustalo, muscle
+>[fasttree](https://microbesonline.org/fasttree/#Install), [pplacer](https://github.com/matsen/pplacer), [usearch](https://drive5.com/usearch/download.html), [diamond](https://github.com/bbuchfink/diamond), [ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download), [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2), [uchime](https://drive5.com/uchime/uchime_download.html), [vsearch](https://github.com/torognes/vsearch), [tandem repeat finder](http://tandem.bu.edu/trf/trf.html), [guppy](), [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software), [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/), [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download), [spades](https://github.com/ablab/spades#sec2.1), [megahit](https://github.com/voutcn/megahit), [mash](https://github.com/marbl/Mash), [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html), [clustalo](http://www.clustal.org/omega/), [muscle](https://www.drive5.com/muscle/downloads.htm)
 
 A typical procedure consists of going to website of the program, copying the download link for the binary matching our operating system (linux/unix 64 bits i86), and typing:
 
@@ -18,7 +18,7 @@ A typical procedure consists of going to website of the program, copying the dow
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
 
-3. **Compiled programs - still needing compilation.** These programs require compilation after download, before they can be run. From our list, the following programs fall into this category:
+3. **Compiled programs - programs still needing compilation.** These programs require compilation after download, before they can be run. These programs are often coded in C or C++. From our list, the following programs fall into this category:
 
 >mafft, mummer, prodigal, aragorn, idba, crass, maxbin2, bowtie, samtools, bcftools, repeatscout, genometools, minced, recon, hmmer, raxml, pullseq, bedtools2, mcl, cdhit
 
@@ -38,7 +38,7 @@ Finally, the executable programs are transferred to their final destination. For
 
 `cloud>make install --PREFIX=/bio/bin`
 
-4. **Python programs.** Python programs are a joy to install. From our list, the following programs fall into this category:
+4. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs fall into this category:
 
 >checkm, gtdbtk, irep, drep, instrain, concoct, vamb, eukrep, virsorter2, cutadapt, flye, minpath
 
@@ -60,11 +60,39 @@ Now, we can install the programs using `pip`. Many python programs depend on cer
 
 `(python_env) cloud>pip3 install checkm-genome`
 
-5. **R programs**
+Note that for simplicity, I have all python programs in the same virtual environment.
+
+5. **R programs**. R programs are scripts that do not need compilation during install. Like Python scripts, they are generally easy to install. From our list, the following programs depend on R scripts:
+
+>fastani, dastool, dada2, metaamp
+
+Together, these programs need the following libraries:
+
+>genoPlotR, data.table, doMC, ggplot2, optparse, seqinr, tibble, bioconductor
+
+First we create a folder for the R libraries, set the environment variable to tell R where its libraries are, and start R:
+
+`cloud>cd /bio/bin`
+`cloud>mkdir r`
+`cloud>export R_LIBS=/bio/bin/r`
+`cloud>R`
+
+Then, we install the libraries:
+
+`r>install.packages(c("genoPlotR", "data.table", "doMC", "ggplot2", "optparse", "seqinr", "tibble", "bioconductor"))`
+ 
+Finally, we install dada2 and quit R:
+
+`r>BiocManager::install("dada2")`
+`r>quit()`
+
+To install dastool:
+
+
 
 6. **Perl programs.** From our list, the following programs fall into this category:
 
->ANIcalculator, prokka, metaerg, prothint, metaamp, repeatmasker, phyloflash, 
+>ANIcalculator, prokka, metaerg, prothint, metaamp, repeatmasker, phyloflash
 
 Together, these programs need the following libraries:
 
