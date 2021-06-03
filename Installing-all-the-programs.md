@@ -64,7 +64,7 @@ Note that for simplicity, I have all python programs in the same virtual environ
 
 5. **R programs**. R programs are scripts that do not need compilation during install. Like Python scripts, they are generally easy to install. From our list, the following programs depend on R scripts:
 
->fastani, dastool, dada2, metaamp
+>[fastani](https://github.com/ParBLiSS/FastANI), [dastool](https://github.com/cmks/DAS_Tool), [dada2](https://benjjneb.github.io/dada2/index.html), [metaamp](https://github.com/xiaoli-dong/metaamp)
 
 Together, these programs need the following libraries:
 
