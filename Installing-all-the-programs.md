@@ -28,7 +28,7 @@ My hope is that we will be able to share the installed programs as a community r
 
 2. **Create the disk and mount it**. The current installation takes up 14Gb (see above). On google cloud, we can start by using the SDK to create a 20Gb disk and attach it our arch-linux compute instance:
 
-`>gcloud compute disks create bio-bin --size 20 --type pd-standard`
+`>gcloud compute disks create bio-bin --size 20 --type pd-standard`  
 `>gcloud compute instances attach-disk arch-image --disk bio-bin`
 
 After logging into the cloud server with ssh, we can check out if we can see the disk:
@@ -41,13 +41,10 @@ If all went well, the disk has appeared as `/dev/sdb`. It first needs to be form
 
 Then, we can create our folder `/bio/bin`, use it to mount the new disk, and give ourself permission to use write it:
 
-`gcloud>sudo mkdir /bio`
-
-`gcloud>sudo mkdir /bio/bin`
-
-`gcloud>sudo mount -o discard,defaults /dev/sdb /bio/bin
-
-`gcloud>sudo chmod -R a+wX /bio/bin
+`gcloud>sudo mkdir /bio`  
+`gcloud>sudo mkdir /bio/bin`  
+`gcloud>sudo mount -o discard,defaults /dev/sdb /bio/bin`  
+`gcloud>sudo chmod -R a+wX /bio/bin`
 
 Now we're ready to install the programs.
 
@@ -57,8 +54,7 @@ Now we're ready to install the programs.
 
 A typical procedure consists of going to website of the program, copying the download link for the binary matching our operating system (linux/unix 64 bits i86), and typing:
 
-`cloud>wget PASTE_DOWNLOAD_LINK`
-
+`cloud>wget PASTE_DOWNLOAD_LINK`  
 `cloud>tar -zxf DOWNLOADED_FILE`
 
 Then, you need to inspect the folder and copy the executable files to the /bio/bin folder, or - to keep things organized - subfolders of /bio/bin.
@@ -89,20 +85,15 @@ Finally, the executable programs are transferred to their final destination. For
 
 First we create a virtual environment for the python programs, and activate it:
 
-`cloud>cd /bio/bin`
-
-`cloud>python -m virtualenv python_env`
-
+`cloud>cd /bio/bin`  
+`cloud>python -m virtualenv python_env`  
 `cloud>source python_env/bin/activate`
 
 Now, we can install the programs using `pip`. Many python programs depend on certain public python libraries. In some cases, these are installed automatically. In others, you need to manually them yourself, first. For example, for checkm:
 
-`(python_env) cloud>pip3 install numpy`
-
-`(python_env) cloud>pip3 install matplotlib`
-
-`(python_env) cloud>pip3 install pysam`
-
+`(python_env) cloud>pip3 install numpy`  
+`(python_env) cloud>pip3 install matplotlib`  
+`(python_env) cloud>pip3 install pysam`  
 `(python_env) cloud>pip3 install checkm-genome`
 
 Note that for simplicity, I have all python programs in the same virtual environment.
@@ -117,12 +108,9 @@ Together, these programs need the following libraries:
 
 First we create a folder for the R libraries, set the environment variable to tell R where its libraries are, and start R:
 
-`cloud>cd /bio/bin`
-
-`cloud>mkdir r`
-
-`cloud>export R_LIBS=/bio/bin/r`
-
+`cloud>cd /bio/bin`  
+`cloud>mkdir r`  
+`cloud>export R_LIBS=/bio/bin/r`  
 `cloud>R`
 
 Then, we install the libraries (note that the libraries will get compiled during installation):
@@ -131,18 +119,14 @@ Then, we install the libraries (note that the libraries will get compiled during
  
 Finally, we install dada2 and quit R:
 
-`r>BiocManager::install("dada2", lib ="/bio/bin/r")`
-
+`r>BiocManager::install("dada2", lib ="/bio/bin/r")`  
 `r>quit()`
 
 To install the dastool R libraries (note that download link may change if a newer version gets published):
 
-`cloud>wget https://github.com/cmks/DAS_Tool/archive/refs/tags/1.1.2.tar.gz`
-
-`cloud>tar -zxf 1.1.2.tar.gz`
-
-`cloud>cd DAS_Tool-1.1.2/`
-
+`cloud>wget https://github.com/cmks/DAS_Tool/archive/refs/tags/1.1.2.tar.gz`  
+`cloud>tar -zxf 1.1.2.tar.gz`  
+`cloud>cd DAS_Tool-1.1.2/`  
 `cloud>R CMD INSTALL ./package/DASTool_1.1.2.tar.gz`
 
 7. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs fall into this category:
@@ -188,98 +172,54 @@ Note that some non-python programs, such as `metaerg` depend on python programs 
 The profile file looks as follows:
 
 ***
-export BIOINF_PREFIX=/bio/bin
-
-PATH=$PATH:$BIOINF_PREFIX/align
-
-PATH=$PATH:$BIOINF_PREFIX/anaconda
-
-PATH=$PATH:$BIOINF_PREFIX/analysis
-
-PATH=$PATH:$BIOINF_PREFIX/analysis/mummer/bin
-
-PATH=$PATH:$BIOINF_PREFIX/analysis/MinPath/bin
-
-PATH=$PATH:$BIOINF_PREFIX/assembly
-
-PATH=$PATH:$BIOINF_PREFIX/assembly/megahit
-
-PATH=$PATH:$BIOINF_PREFIX/assembly/spades
-
-PATH=$PATH:$BIOINF_PREFIX/assembly/idba
-
-PATH=$PATH:$BIOINF_PREFIX/binning
-
-PATH=$PATH:$BIOINF_PREFIX/binning/metabat
-
-PATH=$PATH:$BIOINF_PREFIX/binning/DAS_Tool
-
-PATH=$PATH:$BIOINF_PREFIX/fastq
-
-PATH=$PATH:$BIOINF_PREFIX/fastq/FastQC
-
-PATH=$PATH:$BIOINF_PREFIX/fastq/sratoolkit
-
-PATH=$PATH:$BIOINF_PREFIX/map
-
-PATH=$PATH:$BIOINF_PREFIX/map/bbmap
-
-PATH=$PATH:$BIOINF_PREFIX/map/bowtie2
-
-PATH=$PATH:$BIOINF_PREFIX/map/bowtie
-
-PATH=$PATH:$BIOINF_PREFIX/map/samtools/bin
-
-PATH=$PATH:$BIOINF_PREFIX/map/bcftools/bin
-
-PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cpu
-
-PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cuda
-
-PATH=$PATH:$BIOINF_PREFIX/annotate
-
-PATH=$PATH:$BIOINF_PREFIX/repeats
-
-PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatMasker
-
-PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatModeler
-
-PATH=$PATH:$BIOINF_PREFIX/repeats/recon
-
-PATH=$PATH:$BIOINF_PREFIX/ribosomal
-
-PATH=$PATH:$BIOINF_PREFIX/ribosomal/phyloflash
-
-PATH=$PATH:$BIOINF_PREFIX/search
-
-PATH=$PATH:$BIOINF_PREFIX/search/blast
-
-PATH=$PATH:$BIOINF_PREFIX/search/hmmer
-
-PATH=$PATH:$BIOINF_PREFIX/trees
-
-PATH=$PATH:$BIOINF_PREFIX/util
-
-PATH=$PATH:$BIOINF_PREFIX/util/cd-hit
-
-PATH=$PATH:$BIOINF_PREFIX/util/bedtools2/bin
-
-PATH=$PATH:$BIOINF_PREFIX/ribosomal/mothur
-
-PATH=$PATH:$BIOINF_PREFIX/ribosomal/metaamp/bin
-
-PATH=$PATH:$BIOINF_PREFIX/annotate/prokka/bin
-
-PATH=$PATH:$BIOINF_PREFIX/annotate/metaerg/bin
-
-PATH=$PATH:$BIOINF_PREFIX/perl/bin
-
-export PATH
-
+`export BIOINF_PREFIX=/bio/bin  
+PATH=$PATH:$BIOINF_PREFIX/align  
+PATH=$PATH:$BIOINF_PREFIX/anaconda  
+PATH=$PATH:$BIOINF_PREFIX/analysis  
+PATH=$PATH:$BIOINF_PREFIX/analysis/mummer/bin  
+PATH=$PATH:$BIOINF_PREFIX/analysis/MinPath/bin  
+PATH=$PATH:$BIOINF_PREFIX/assembly  
+PATH=$PATH:$BIOINF_PREFIX/assembly/megahit  
+PATH=$PATH:$BIOINF_PREFIX/assembly/spades  
+PATH=$PATH:$BIOINF_PREFIX/assembly/idba  
+PATH=$PATH:$BIOINF_PREFIX/binning  
+PATH=$PATH:$BIOINF_PREFIX/binning/metabat  
+PATH=$PATH:$BIOINF_PREFIX/binning/DAS_Tool  
+PATH=$PATH:$BIOINF_PREFIX/fastq  
+PATH=$PATH:$BIOINF_PREFIX/fastq/FastQC  
+PATH=$PATH:$BIOINF_PREFIX/fastq/sratoolkit  
+PATH=$PATH:$BIOINF_PREFIX/map  
+PATH=$PATH:$BIOINF_PREFIX/map/bbmap  
+PATH=$PATH:$BIOINF_PREFIX/map/bowtie2  
+PATH=$PATH:$BIOINF_PREFIX/map/bowtie  
+PATH=$PATH:$BIOINF_PREFIX/map/samtools/bin  
+PATH=$PATH:$BIOINF_PREFIX/map/bcftools/bin  
+PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cpu  
+PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cuda  
+PATH=$PATH:$BIOINF_PREFIX/annotate  
+PATH=$PATH:$BIOINF_PREFIX/repeats  
+PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatMasker  
+PATH=$PATH:$BIOINF_PREFIX/repeats/RepeatModeler  
+PATH=$PATH:$BIOINF_PREFIX/repeats/recon  
+PATH=$PATH:$BIOINF_PREFIX/ribosomal  
+PATH=$PATH:$BIOINF_PREFIX/ribosomal/phyloflash  
+PATH=$PATH:$BIOINF_PREFIX/search  
+PATH=$PATH:$BIOINF_PREFIX/search/blast  
+PATH=$PATH:$BIOINF_PREFIX/search/hmmer  
+PATH=$PATH:$BIOINF_PREFIX/trees  
+PATH=$PATH:$BIOINF_PREFIX/util  
+PATH=$PATH:$BIOINF_PREFIX/util/cd-hit  
+PATH=$PATH:$BIOINF_PREFIX/util/bedtools2/bin  
+PATH=$PATH:$BIOINF_PREFIX/ribosomal/mothur  
+PATH=$PATH:$BIOINF_PREFIX/ribosomal/metaamp/bin  
+PATH=$PATH:$BIOINF_PREFIX/annotate/prokka/bin  
+PATH=$PATH:$BIOINF_PREFIX/annotate/metaerg/bin  
+PATH=$PATH:$BIOINF_PREFIX/perl/bin  
+export PATH  
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$BIOINF_PREFIX/analysis/mummer/lib  
 export MAFFT_BINARIES=$BIOINF_PREFIX/align/mafft-7.475-with-extensions/binaries  
 export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/  
 export PHYLOFLASH_DBHOME=/bio/databases/silva/latest  
 export PERL5LIB=/bio/bin/perl:$PERL5LIB  
-export R_LIBS=/bio/bin/r:$R_LIBS
+export R_LIBS=/bio/bin/r:$R_LIBS`
 ***
