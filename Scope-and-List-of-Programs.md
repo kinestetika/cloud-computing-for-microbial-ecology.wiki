@@ -101,7 +101,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 * [ncbi blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) 2.11.0
 * [diamond](https://github.com/bbuchfink/diamond) 2.0.9
-* [hmmer](http://hmmer.org/download.html) 3.3.2
+* [hmmer](http://hmmer.org/download.html) 3.3.2 and 2.3.2
 * [usearch](https://drive5.com/usearch/download.html) 11.0.667
 
 ### trees
