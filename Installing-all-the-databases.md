@@ -38,7 +38,7 @@ After editing with nano, fstab may look something like this:
 `cloud>download-antismash-databases --database-dir /bio/databases/antismash/`  
 `cloud>conda deactivate`  
 
-Note that for the following, filenames may change with new releases of checkm and gtdbtk:
+Note that for the following, filenames may change with new releases of checkm and gtdbtk. Note also that gtdbtk also requires setting an environment variable pointing it at its databases (I added this statement to profile in`/bio/bin`, see [[Installing all the programs]]):
 
 `cloud>cd /bio/databases/checkm`  
 `cloud>wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz`  
@@ -49,10 +49,17 @@ Note that for the following, filenames may change with new releases of checkm an
 `cloud>wget https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_data.tar.g`  
 `cloud>tar -zxf gtdbtk_data.tar.gz`  
 `cloud>rm gtdbtk_data.tar.gz`  
+`cloud>export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/`
 
 `cloud>cd /bio/databases/metaamp`  
 `cloud>wget https://mothur.s3.us-east-2.amazonaws.com/wiki/silva.nr_v138_1.tgz`  
 `cloud>tar -zxf silva.nr_v138_1.tgz`  
 `cloud>rm silva.nr_v138_1.tgz`
  
+To get metaamp to work I also needed to set these symbolic links:
+
+`cloud>ln -s silva.nr_v138_1.align silva.nr.fasta`  
+`cloud>ln -s silva.nr_v138_1.tax silva.nr.tax`
+`cloud>ln -s /bio/databases/metaerg /bio/bin/ribosomal/metaamp/bin/database`
+
 
