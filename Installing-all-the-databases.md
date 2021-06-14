@@ -15,7 +15,15 @@ Then, we can add the partition's UUID to `/etc/fstab` to automate the mount when
 `cloud>blkid` (for the new partition's UUID to be listed, may be necessary to restart the compute)  
 `cloud>sudo nano /etc/fstab`  
 
-2. **Donwload and install the databases**. There are a few programs that require downloading of databases:
+After editing with nano, fstab may look something like this:
+
+`# <file system> <dir> <type> <options> <dump> <pass>`  
+`# LABEL=root`  
+`UUID=331c722c-a6ec-49b5-9e96-0cc0af76b562	/         	ext4      	defaults  	0 1`  
+`UUID=0fe559ba-7a0e-4cd7-be08-cf080f7e6886       /bio/bin        ext4            defaults        0 1`  
+`UUID=ed83f0a8-a35f-4d8a-bc5c-b583caa99c72       /bio/databases	ext4        	defaults	0 1`
+
+2. **Download and install the databases**. There are a few programs that require downloading of databases:
 
 >[antismash](https://docs.antismash.secondarymetabolites.org/install/), [checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [metaamp](https://github.com/xiaoli-dong/metaamp), [metaerg](https://github.com/xiaoli-dong/metaerg), [phyloflash](https://github.com/HRGV/phyloFlash/releases), [prokka](https://github.com/tseemann/prokka)
 
@@ -27,7 +35,24 @@ Then, we can add the partition's UUID to `/etc/fstab` to automate the mount when
 `cloud>mkdir /bio/databases/phyloflash`
 
 `cloud>conda activate antismash`  
-`cloud>download-antismash-databases --database-dir /bio/databases/antismash/` 
+`cloud>download-antismash-databases --database-dir /bio/databases/antismash/`  
 `cloud>conda deactivate`  
+
+Note that for the following, filenames may change with new releases of checkm and gtdbtk:
+
+`cloud>cd /bio/databases/checkm`  
+`cloud>wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz`  
+`cloud>tar -zxf checkm_data_2015_01_16.tar.gz`  
+`cloud>rm checkm_data_2015_01_16.tar.gz`
+
+`cloud>cd /bio/databases/gtdb`  
+`cloud>wget https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_data.tar.g`  
+`cloud>tar -zxf gtdbtk_data.tar.gz`  
+`cloud>rm gtdbtk_data.tar.gz`  
+
+`cloud>cd /bio/databases/metaamp`  
+`cloud>wget https://mothur.s3.us-east-2.amazonaws.com/wiki/silva.nr_v138_1.tgz`  
+`cloud>tar -zxf silva.nr_v138_1.tgz`  
+`cloud>rm silva.nr_v138_1.tgz`
  
 
