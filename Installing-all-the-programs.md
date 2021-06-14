@@ -4,7 +4,7 @@ My hope is that we will be able to share the installed programs as a community r
 
 ## Cookbook
 
-1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding **bioconda**. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here, or already installed as packages on the arch linux compute instance. After installing everything, my `/bio/bin` folder looks like this (list created with `du -d 1 -c -h /bio/bin`):
+1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding [bioconda](https://bioconda.github.io/user/install.html#install-conda), but for programs with outdated dependencies, it can be necessary. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here, or already installed as packages on the arch linux compute instance. After installing everything, my `/bio/bin` folder looks like this (list created with `du -d 1 -c -h /bio/bin`):
 ***
 `297M	./util`  
 `42M	./align`  
@@ -28,7 +28,7 @@ My hope is that we will be able to share the installed programs as a community r
 
 2. **Create the disk and mount it**. The current installation takes up 14Gb (see above). On google cloud, we can start by using the SDK to create a 20Gb disk and attach it our arch-linux compute instance:
 
-`>gcloud compute disks create bio-bin --size 20 --type pd-standard`  
+`>gcloud compute disks create bio-bin --size 20 --type pd-standard`
 `>gcloud compute instances attach-disk arch-image --disk bio-bin`
 
 After logging into the cloud server with ssh, we can check out if we can see the disk:
@@ -45,6 +45,8 @@ Then, we can create our folder `/bio/bin`, use it to mount the new disk, and giv
 `gcloud>sudo mkdir /bio/bin`  
 `gcloud>sudo mount -o discard,defaults /dev/sdb /bio/bin`  
 `gcloud>sudo chmod -R a+wX /bio/bin`
+
+Later we can add the disk to `/etc/fstab/` so that it will be automatically mounted each time we fire up our compute.
 
 Now we're ready to install the programs.
 
@@ -90,7 +92,7 @@ Notes:
 
 5. **Python programs.** Python programs are scripts that do not need compilation during install. Python programs are generally a joy to install. From our list, the following programs include python scripts:
 
->[antiSMASH](https://docs.antismash.secondarymetabolites.org/install/), [checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [concoct](https://github.com/BinPro/CONCOCT), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [drep](https://drep.readthedocs.io/en/latest/installation.html), [EukRep](https://github.com/patrickwest/EukRep), [flye](https://github.com/fenderglass/Flye/), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [instrain](https://github.com/MrOlm/instrain), [iRep](https://github.com/christophertbrown/iRep), [MinPath](https://github.com/mgtools/MinPath), [prothint](https://github.com/gatech-genemark/ProtHint), [vamb](https://github.com/RasmussenLab/vamb), [virsorter2](https://github.com/jiarong/VirSorter2) 
+>[checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [concoct](https://github.com/BinPro/CONCOCT), [cutadapt](https://cutadapt.readthedocs.io/en/stable/), [drep](https://drep.readthedocs.io/en/latest/installation.html), [EukRep](https://github.com/patrickwest/EukRep), [flye](https://github.com/fenderglass/Flye/), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [instrain](https://github.com/MrOlm/instrain), [iRep](https://github.com/christophertbrown/iRep), [MinPath](https://github.com/mgtools/MinPath), [prothint](https://github.com/gatech-genemark/ProtHint), [vamb](https://github.com/RasmussenLab/vamb), [virsorter2](https://github.com/jiarong/VirSorter2) 
 
 First we create a virtual environment for the python programs, and activate it:
 
@@ -161,11 +163,11 @@ This initializes the perl library manager. Accept all default options. When done
 
 Unfortunately, the two [Swissknife](http://swissknife.sourceforge.net/) modules are not in cpan. To install them:
 
-`gcloud>wget https://sourceforge.net/projects/swissknife/files/latest/download`  
-`gcloud>tar -zxf download`  
-`gcloud>cd swissknife_1.80`  
-`gcloud>perl Makefile.PL`
-`gcloud>cp lib/SWISS /bio/bin/perl/lib/perl5`
+`cloud>wget https://sourceforge.net/projects/swissknife/files/latest/download`  
+`cloud>tar -zxf download`  
+`cloud>cd swissknife_1.80`  
+`cloud>perl Makefile.PL`
+`cloud>cp lib/SWISS /bio/bin/perl/lib/perl5`
 
 To let Perl know where it can find its libraries, we can use an environment variable:
 
@@ -179,6 +181,20 @@ To let Perl know where it can find its libraries, we can use an environment vari
 > [bbmap](https://sourceforge.net/projects/bbmap/), [fastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [minced](https://github.com/ctSkennerton/minced)
 
 The installation of these programs consists of downloading (with `wqet` or `git`), unpacking (with `tat`) and adding the directories to $PATH.
+
+9. **Programs installed with Bioconda.** From our list, the following needs to be installed this way:
+
+> [antiSMASH](https://docs.antismash.secondarymetabolites.org/install/)
+
+Proceed as follows (instructions [here](https://bioconda.github.io/user/install.html#install-conda)):
+
+`cloud>curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh`
+`cloud>sh Miniconda3-latest-Linux-x86_64.sh` (set the installation dir to /bio/bin/miniconda)  
+`cloud>conda config --add channels default`  
+`cloud>conda config --add channels bioconda`  
+`cloud>conda config --add channels conda-forge`  
+`cloud>conda config --set auto_activate_base false`  
+`cloud>conda create -n antismash antismash`  
 
 9. **Setting the environment variables, including $PATH**. We need to make sure the system is able to find all our programs and libraries by setting some environment variables. For my installation, I created a file, `/bio/bin/profile` which sets the PATH and all other variables. After logging in and mounting the disk with all the programs at `/bio/bin`, I can now make the programs available by running:
 
@@ -219,6 +235,7 @@ The profile file looks as follows:
 `PATH=$PATH:$BIOINF_PREFIX/map/bowtie`  
 `PATH=$PATH:$BIOINF_PREFIX/map/samtools/bin`  
 `PATH=$PATH:$BIOINF_PREFIX/map/bcftools/bin`  
+`PATH=$PATH:$BIOINF_PREFIX/map/miniconda/bin`  
 `PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cpu`  
 `PATH=$PATH:$BIOINF_PREFIX/nanopore/guppy-cuda`  
 `PATH=$PATH:$BIOINF_PREFIX/annotate`  
