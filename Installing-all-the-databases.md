@@ -62,4 +62,8 @@ To get metaamp to work I also needed to set these symbolic links:
 `cloud>ln -s silva.nr_v138_1.tax silva.nr.tax`
 `cloud>ln -s /bio/databases/metaerg /bio/bin/ribosomal/metaamp/bin/database`
 
+For metaerg:
 
+`cloud>wget http://ebg.ucalgary.ca/metaerg/db.tar.gz`  
+`cloud>tar -zxf db.tar.gz`  
+`cloud>rm db.tar.gz`  
