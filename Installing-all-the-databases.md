@@ -25,7 +25,7 @@ After editing with nano, fstab may look something like this:
 
 2. **Download and install the databases**. There are a few programs that require downloading of databases:
 
->[antismash](https://docs.antismash.secondarymetabolites.org/install/), [checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [metaamp](https://github.com/xiaoli-dong/metaamp), [metaerg](https://github.com/xiaoli-dong/metaerg), [phyloflash](https://github.com/HRGV/phyloFlash/releases), [prokka](https://github.com/tseemann/prokka)
+>[antismash](https://docs.antismash.secondarymetabolites.org/install/), [checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm), [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html), [metaamp](https://github.com/xiaoli-dong/metaamp), [metaerg](https://github.com/xiaoli-dong/metaerg), [phyloflash](https://github.com/HRGV/phyloFlash/releases)
 
 `cloud>mkdir /bio/databases/antismash`  
 `cloud>mkdir /bio/databases/checkm`  
