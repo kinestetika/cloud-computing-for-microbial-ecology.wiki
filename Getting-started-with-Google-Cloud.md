@@ -11,8 +11,6 @@ Don't give up too quickly here: The first 10 steps are the most challenging, it 
 
 `>ssh-keygen -f ~/.ssh/google_cloud`
 
-
-
 >**Beginners:** You only need to enter this command from `ssh-keygen` onward. The `>` designates the shell prompt, and can look different on your computer.  If the directory `~/.ssh` does not exist, you first need to create it: `>mkdir ~/.ssh`. Note that "~" is a shortcut for your home directory, read [this](https://linuxforbeginners.blogspot.com/2013/01/tilde-command-in-linux.html) if that is news for you. There are many tutorials on line on linux basics - this cookbook assumes some basic knowledge.
 
 5. **Enable ssh access on gcloud**.To enable ssh login on gcloud and share your public key with your gcloud project, use the Google Cloud SDK (note that on Windows your public ssh key may be in a different location than `~/.ssh/google_cloud.pub`) as follows:
@@ -80,7 +78,7 @@ You can simply press enter on any questions you get, as the default answer is al
 
 10. **Install packages needed for the webserver and to support some of the programs we will use.** If you have issues with "unknown trust" or invalid keys, the [arch linux wiki](https://wiki.archlinux.org/title/Pacman#Signature_from_%22User_%3Cemail@example.org%3E%22_is_unknown_trust,_installation_failed) provides a couple of solutions. One undocumented solution is to edit the pacman mirrorlist file, as some mirrors apparently contain compromised packages. If you comment them out, that can solve the problem. After you edit the mirrorlist, you may need to run `sudo pacman -Sc` to purge any compromised packages that are still cached. 
 
-`gcloud>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz git apache cpanminus glpk`
+`gcloud>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz git apache cpanminus glpk gnuplot`
 
 11. **Enable and start the webserver**. For arch linux:
 
