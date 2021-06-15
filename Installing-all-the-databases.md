@@ -12,7 +12,7 @@ Via ssh, on our compute, we format and mount the disk (`/dev/sdc` in the example
 
 Then, we can add the partition's UUID to `/etc/fstab` to automate the mount whenever we fire up our compute.
 
-`cloud>blkid` (for the new partition's UUID to be listed, may be necessary to restart the compute)  
+`cloud>ls -l /dev/disk/by-uuid/` (for the new partition's UUID to be listed, may be necessary to restart the compute)  
 `cloud>sudo nano /etc/fstab`  
 
 After editing with nano, fstab may look something like this:
@@ -20,8 +20,8 @@ After editing with nano, fstab may look something like this:
 `# <file system> <dir> <type> <options> <dump> <pass>`  
 `# LABEL=root`  
 `UUID=331c722c-a6ec-49b5-9e96-0cc0af76b562	/         	ext4      	defaults  	0 1`  
-`UUID=0fe559ba-7a0e-4cd7-be08-cf080f7e6886       /bio/bin        ext4            defaults        0 1`  
-`UUID=ed83f0a8-a35f-4d8a-bc5c-b583caa99c72       /bio/databases	ext4        	defaults	0 1`
+`UUID=82f43bc2-4025-4a42-9ed9-c08edbc75b14       /bio/bin       ext4            rw,suid,dev,exec,auto,nouser,async,nofail       0 2`  
+`UUID=ed83f0a8-a35f-4d8a-bc5c-b583caa99c72       /bio/databases	ext4        	rw,suid,dev,exec,auto,nouser,async,nofail	0 2`
 
 2. **Download and install the databases**. There are a few programs that require downloading of databases:
 
