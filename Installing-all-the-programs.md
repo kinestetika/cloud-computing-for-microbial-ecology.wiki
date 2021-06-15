@@ -29,6 +29,10 @@ My hope is that we will be able to share the installed programs as a community r
 
 It is interesting to see that the one program we installed using bioconda, antismash, almost takes up as much space as all the other programs combined. 
 
+Note that we have already installed many helper programs of the software-to-be-installed in the form of arch linux/pacman packages (see [[]]):
+
+`gcloud>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz git apache cpanminus glpk gnuplot` 
+
 2. **Create the disk and mount it**. The current installation takes up 14Gb (see above). On google cloud, we can start by using the SDK to create a 20Gb disk and attach it our arch-linux compute instance:
 
 `>gcloud compute disks create bio-bin --size 20 --type pd-standard`
