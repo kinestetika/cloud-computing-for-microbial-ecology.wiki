@@ -62,7 +62,7 @@ Note that for the following, filenames may change with new releases of checkm an
 To get metaamp to work I also needed to set these symbolic links:
 
 `cloud>ln -s silva.nr_v138_1.align silva.nr.fasta`  
-`cloud>ln -s silva.nr_v138_1.tax silva.nr.tax`
+`cloud>ln -s silva.nr_v138_1.tax silva.nr.tax`  
 `cloud>ln -s /bio/databases/metaerg /bio/bin/ribosomal/metaamp/bin/database`
 
 `cloud>cd /bio/databases/metaerg`  
