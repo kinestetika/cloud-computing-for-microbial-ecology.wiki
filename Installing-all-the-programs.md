@@ -29,7 +29,7 @@ My hope is that we will be able to share the installed programs as a community r
 
 It is interesting to see that the one program we installed using bioconda, antismash, almost takes up as much space as all the other programs combined. 
 
-Note that we have already installed many helper programs of the software-to-be-installed in the form of arch linux/pacman packages (see [[]]):
+Note that we have already installed many helper programs of the software-to-be-installed in the form of arch linux/pacman packages (see [[Getting started with Google Cloud]]), when we entered (no need to repeat this here):
 
 `gcloud>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz git apache cpanminus glpk gnuplot` 
 
