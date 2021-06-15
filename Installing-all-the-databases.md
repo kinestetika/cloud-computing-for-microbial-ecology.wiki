@@ -3,16 +3,17 @@
 `gcloud compute disks create bio-databases --size 200 --type pd-standard`  
 `gcloud compute instances attach-disk COMPUTE_NAME --disk bio-databases`  
 
-Via ssh, on our compute, we format and mount the disk (`/dev/sdc` in the examples below):
+Via ssh, on our compute, we format, partition and mount the disk (`/dev/sdc` in the examples below):
 
-`cloud>sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdc`  
-`cloud>mkdir /bio/databases`
-`cloud>sudo mount -o discard,defaults /dev/sdc /bio/databases`  
+`cloud>sudo cfdisk /dev/sdc` (create a new `gpt` table, add a partition, write table to disk)`  
+`cloud>sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdc1`  
+`cloud>mkdir /bio/databases`  
+`cloud>sudo mount -o discard,defaults /dev/sdc1 /bio/databases`  
 `cloud>sudo chmod -R a+wX /bio/databases`  
 
 Then, we can add the partition's UUID to `/etc/fstab` to automate the mount whenever we fire up our compute.
 
-`cloud>ls -l /dev/disk/by-uuid/` (for the new partition's UUID to be listed, may be necessary to restart the compute)  
+`cloud>ls -l /dev/disk/by-uuid/`    
 `cloud>sudo nano /etc/fstab`  
 
 After editing with nano, fstab may look something like this:
