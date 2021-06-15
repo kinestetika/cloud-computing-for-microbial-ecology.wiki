@@ -11,12 +11,15 @@ Via ssh, on our compute, we format, partition and mount the disk (`/dev/sdc` in 
 `cloud>sudo mount -o discard,defaults /dev/sdc1 /bio/databases`  
 `cloud>sudo chmod -R a+wX /bio/databases`  
 
-Then, we can add the partition's UUID to `/etc/fstab` to automate the mount whenever we fire up our compute.
+Then, we can add the partition's UUID to `/etc/fstab` to automate the mount whenever we fire up our compute. First, we find out the unique identifier (UUID) of the new partition: 
 
-`cloud>ls -l /dev/disk/by-uuid/`    
+`cloud>ls -l /dev/disk/by-uuid/`
+
+The, we add it to `/etc/fstab`:
+
 `cloud>sudo nano /etc/fstab`  
 
-After editing with nano, fstab may look something like this:
+After editing with nano, `/etc/fstab` may look something like this:
 
 `# <file system> <dir> <type> <options> <dump> <pass>`  
 `# LABEL=root`  
