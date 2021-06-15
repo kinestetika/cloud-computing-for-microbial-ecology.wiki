@@ -5,7 +5,7 @@
 
 Via ssh, on our compute, we format, partition and mount the disk (`/dev/sdc` in the examples below):
 
-`cloud>sudo cfdisk /dev/sdc` (create a new `gpt` table, add a partition, write table to disk)`  
+`cloud>sudo cfdisk /dev/sdc` (create a new `gpt` table, add a partition, write table to disk)  
 `cloud>sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdc1`  
 `cloud>mkdir /bio/databases`  
 `cloud>sudo mount -o discard,defaults /dev/sdc1 /bio/databases`  
