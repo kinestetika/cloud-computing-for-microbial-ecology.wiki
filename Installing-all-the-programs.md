@@ -21,10 +21,13 @@ My hope is that we will be able to share the installed programs as a community r
 `2.7G	./python_env`  
 `243M	./fastq`  
 `90M	./trees`  
+`12G	./miniconda`  
 `246M	./ribosomal`  
-`14G	.`  
-`14G	total`
+`26G	.`  
+`26G	total`
 ***
+
+It is interesting to see that the one program we installed using bioconda, antismash, almost takes up as much space as all the other programs combined. 
 
 2. **Create the disk and mount it**. The current installation takes up 14Gb (see above). On google cloud, we can start by using the SDK to create a 20Gb disk and attach it our arch-linux compute instance:
 
