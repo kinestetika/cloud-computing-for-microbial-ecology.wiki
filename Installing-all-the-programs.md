@@ -42,18 +42,21 @@ After logging into the cloud server with ssh, we can check out if we can see the
 
 `gcloud>lsblk`
 
-If all went well, the disk has appeared as `/dev/sdb`. It first needs to be formatted:
+If all went well, the disk has appeared as `/dev/sdb`. It first needs to be partitioned and formatted:
 
-`gcloud>sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdb`  
+`gcloud>sudo cfdisk /dev/sdb` (create new `gpt` partition table, add partition, write table to disk, exit)   
+`gcloud>sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdb1`  
+
+The [google tutorial](https://cloud.google.com/compute/docs/disks/add-persistent-disk#formatting) omits creating a partition table, this leads to problems if you ever need to increase the size of the disk - YOU DO NEED TO CREATE A PARTITION TABLE FIRST. 
 
 Then, we can create our folder `/bio/bin`, use it to mount the new disk, and give ourself permission to use write it:
 
 `gcloud>sudo mkdir /bio`  
 `gcloud>sudo mkdir /bio/bin`  
-`gcloud>sudo mount -o discard,defaults /dev/sdb /bio/bin`  
+`gcloud>sudo mount -o discard,defaults /dev/sdb1 /bio/bin`  
 `gcloud>sudo chmod -R a+wX /bio/bin`
 
-Later we can add the disk to `/etc/fstab/` so that it will be automatically mounted each time we fire up our compute.
+Later we can add the disk to `/etc/fstab/` so that it will be automatically mounted each time we fire up our compute (see [[Installing all the databases]] for help on that).
 
 Now we're ready to install the programs.
 
