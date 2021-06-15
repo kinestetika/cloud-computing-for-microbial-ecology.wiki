@@ -40,7 +40,7 @@ Warning: The process of downloading all the databases may take many hours.
 `cloud>download-antismash-databases --database-dir /bio/databases/antismash/`  
 `cloud>conda deactivate`  
 
-Note that for the following, filenames may change with new releases of checkm and gtdbtk. Note also that gtdbtk also requires setting an environment variable pointing it at its databases (I added this statement to profile in`/bio/bin`, see [[Installing all the programs]]):
+Note that for the following, filenames may change with new releases of checkm and gtdbtk. Note also that gtdbtk also requires setting an environment variable pointing it at its databases (I added this statement to `/bio/bin/profile`, see [[Installing all the programs]]):
 
 `cloud>cd /bio/databases/checkm`  
 `cloud>wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz`  
@@ -71,3 +71,5 @@ To get metaamp to work I also needed to set these symbolic links:
 
 `cloud>cd /bio/databases/phyloflash`  
 `cloud>phyloFlash_makedb.pl --remote` (asks a question to agree to the silva licencing agreement)  
+`cloud>export PHYLOFLASH_DBHOME=/bio/databases/phyloflash/138.1` (Can be added to `/bio/bin/profile`)
+
