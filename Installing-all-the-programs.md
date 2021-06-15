@@ -33,9 +33,9 @@ Note that we have already installed many helper programs of the software-to-be-i
 
 `gcloud>sudo pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk python-h5py graphviz xerces-c pigz git apache cpanminus glpk gnuplot` 
 
-2. **Create the disk and mount it**. The current installation takes up 14Gb (see above). On google cloud, we can start by using the SDK to create a 20Gb disk and attach it our arch-linux compute instance:
+2. **Create the disk and mount it**. The current installation takes up ~30Gb (see above). On google cloud, we can start by using the SDK to create a 40Gb disk and attach it our arch-linux compute instance:
 
-`>gcloud compute disks create bio-bin --size 20 --type pd-standard`
+`>gcloud compute disks create bio-bin --size 40 --type pd-standard`
 `>gcloud compute instances attach-disk arch-image --disk bio-bin`
 
 After logging into the cloud server with ssh, we can check out if we can see the disk:
