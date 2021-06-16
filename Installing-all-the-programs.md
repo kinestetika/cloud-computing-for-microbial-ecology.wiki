@@ -272,6 +272,6 @@ The profile file looks as follows:
 `export MAFFT_BINARIES=$BIOINF_PREFIX/align/mafft-7.475-with-extensions/binaries`  
 `export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/`  
 `export PHYLOFLASH_DBHOME=/bio/databases/phyloflash138.1`  
-`export PERL5LIB=/bio/bin/perl:$PERL5LIB`  
+`export PERL5LIB=/bio/bin/perl:/bio/bin/perl/lib/perl5:$PERL5LIB`  
 `export R_LIBS=/bio/bin/r:$R_LIBS`
 ***
