@@ -77,3 +77,13 @@ To get metaamp to work I also needed to set these symbolic links:
 `cloud>phyloFlash_makedb.pl --remote` (asks a question to agree to the silva licencing agreement)  
 `cloud>export PHYLOFLASH_DBHOME=/bio/databases/phyloflash/138.1` (Can be added to `/bio/bin/profile`)
 
+When all the databases are installed the disk looks like this (`du -d 1 -c -h /bio/databases/`):
+
+`49G	/bio/databases/gtdb`  
+`6.0G	/bio/databases/antismash`  
+`1.4G	/bio/databases/checkm`  
+`8.0G	/bio/databases/phyloflash`  
+`6.9G	/bio/databases/metaamp`  
+`63G	/bio/databases/metaerg`  
+`134G	/bio/databases/`  
+`134G	total`
