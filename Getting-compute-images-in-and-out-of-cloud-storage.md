@@ -19,11 +19,13 @@ Instead of following the many steps to create your own compute instances, you ca
 
 4. **Login to your compute with ssh**. Note that when you create your compute in the previous command, gcloud will provide you with the external IP address.
 
-`>ssh -i ~/.ssh/YOUR_SSH_KEY_FILE -o UserKnownHostsFile=/dev/null YOUR-EMAIL@EXTERNL-IP-ADDRESS
+`>ssh -i ~/.ssh/YOUR_SSH_KEY_FILE -o UserKnownHostsFile=/dev/null YOUR-EMAIL@EXTERNL-IP-ADDRESS`
 
 It's as simple as that! Now you can upload your data to your server and start playing. You could create a simple script to execute the first five commands for convenience. Together, they can take up to 45 min to complete. You only need to do this once. While you're working on your data, you may keep your compute alive. Only when you're done, you would delete the disks.
 
 ## Saving your own images in your own cloud storage
+
+If you decide to install more programs or databases, you can create new images for long-term storage, so that you can save your modifications and later reuse them.
 
 1. On your gcloud dashboard, navigate to **cloud storage** and create a new bucket. Accept all the default options to create it.
 2. Click on your new bucket and go to the permissions tab. There will be a member that looks something like "598383876633@cloudbuild.gserviceaccount.com". Copy this email address to the clipboard.
