@@ -17,8 +17,8 @@ You can start your own bioinformatics cloud server using images from this projec
 
 `>gcloud compute instances create central-metabolism-revived --image-project=YOUR-PROJECT-ID --image central-metabolism --machine-type e2-standard-16 --tags=webserver --disk=name=bio-bin,auto-delete=no --disk=name=bio-databases,auto-delete=no`  
 
-4. **Login to your compute with ssh**. Note that when you create your compute in the previous command, gcloud will provide you with the external IP address.
+4. **Login to your compute with ssh**. Note that when you create your compute in the previous command, gcloud will provide you with the external IP address. YOUR-GCLOUD-USERNAME is based on your gmail address. If your gmail address is "name@gmail.com", YOUR-GCLOUD-USERNAME is "name_gmail_com".
 
-`>ssh -i ~/.ssh/YOUR_SSH_KEY_FILE -o UserKnownHostsFile=/dev/null YOUR-EMAIL@EXTERNL-IP-ADDRESS`
+`>ssh -i ~/.ssh/YOUR_SSH_KEY_FILE -o UserKnownHostsFile=/dev/null YOUR-GCLOUD-USERNAME@EXTERNL-IP-ADDRESS`
 
 It's as simple as that! Now you can upload your data to your server and start playing. You could create a simple script to execute the first five commands for convenience. Together, they can take up to 45 min to complete. You only need to do this once. While you're working on your data, you may keep your compute alive. Only when you're done, you would delete the disks.
