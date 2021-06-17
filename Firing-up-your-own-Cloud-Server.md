@@ -2,11 +2,13 @@ You can start your own bioinformatics cloud server using images from this projec
 
 ## Cookbook
 
-1. **Retrieve the images from cloud storage**. You need three disk-images, one for the operating system ("central metabolism"), one for the programs ("bio-bin", see [[]]) and one for the databases ("bio-databases"). These images are public and free to download and use, as long as your cloud project is located in North America. Making use of the Google cloud API, type:
+1. **Retrieve the images from cloud storage**. You need three disk-images, one for the operating system ("central metabolism"), one for the programs ("bio-bin", see [[Scope and list of Programs]]) and one for the databases ("bio-databases"). These images are public and free to download and use, as long as your cloud project is located in North America. Making use of the Google cloud API, type:
 
 `>gcloud compute images create central-metabolism --source-uri=gs://7bb/cloud_resources/central-metabolism-6.tar.gz`  
 `>gcloud compute images create bio-bin --source-uri=gs://7bb/cloud_resources/bio-bin-2.tar.gz`  
 `>gcloud compute images create bio-databases --source-uri=gs://7bb/cloud_resources/bio-databases-2.tar.gz`
+
+If you would like to learn how to create those images, check out the pages on [[Installing the Operating System]], [[Installing all the Programs]] and [[Installing all the Databases]].
 
 2. **Create the hard-drives from two of the images**. You need to create hard-drives for `bio-bin` and `bio-databases`. For the operating system, a disk will be created automatically when you create the actual compute. You can find MY-PROJECT-ID on your dashboard at [cloud.google.com](http://cloud.google.com). It consists of your project's name, followed by a dash and some digits.
 
