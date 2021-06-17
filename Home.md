@@ -16,5 +16,5 @@ Making use of the cloud leads to two kinds of costs: First, there are costs-at-r
 5. [[Installing the Operating System]]
 6. [[Installing all the programs]]
 7. [[Installing all the databases]]
-8. [[Getting compute images in and out of cloud storage]]
+8. [[Saving compute images in cloud storage buckets]]
 
