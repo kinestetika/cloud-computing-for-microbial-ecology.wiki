@@ -20,7 +20,7 @@ Then, set all the environment variables including `$PATH`:
 
 In the web browser on your personal/work/local computer, navigate to `http://MY-EXTERNAL-IP-ADDRESS/~MY-GCLOUD-USERNAME/` (For example, http://139.25.120.30/~marc_google_com/. You should see an empty folder. Later, you can copy result files into this folder for download or inspection.
 
-3. **Configure `sra-toolkit` for rapid access to the short read archive on gcloud**.
+3. **Configure `sra-toolkit` for rapid access to the short read archive on gcloud**. See also [this background info](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/).
 
 `cloud>vdb-config -i` (and follow instructions [here](https://github.com/ncbi/sra-tools/wiki/03.-Quick-Toolkit-Configuration)
 
