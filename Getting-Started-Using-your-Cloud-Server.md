@@ -55,3 +55,5 @@ Now you can use `scp` to zap your data over. It saves a lot of time to first gzi
 `>scp -i ~/.ssh/SSH-KEY-FILE -o UserKnownHostsFile=/dev/null MY-DATA-FILE.gz MY-GCLOUD-USERNAME@34.71.43.181:data`
 
 **Tip**: For gzipping and gunzipping your data, use `pigz` instead of `gzip`, man page [here](https://linux.die.net/man/1/pigz). This is much faster.
+
+**Tip**: For higher speed access to your data, add a local solid state drive to your server. This can be done with the option `--local-ssd`, when you create the server. If you do this, your data disk (see above) can be 'pd-standard' instead of `pd-ssd`. After transferring the data to your server, copy it from data to your local ssd, perform your analyses, and when done, copy the results back to your data disk. Note that you need to format and mount the local ssd just like you need to do for your regular data disk. This is especially worthwhile when performing read quality control and/or read mapping operations.
