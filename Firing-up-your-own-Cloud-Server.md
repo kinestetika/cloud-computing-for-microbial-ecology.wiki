@@ -2,7 +2,7 @@ You can start your own bioinformatics cloud server using images from this projec
 
 ## Cookbook
 
-1. **Retrieve the images from cloud storage**. You need three disk-images, one for the operating system ("central metabolism"), one for the programs ("bio-bin") and one for the databases ("bio-databases"). These images are public and free to download and use, as long as your cloud project is located in North America. Making use of the Google cloud API, type:
+1. **Retrieve the images from cloud storage**. You need three disk-images, one for the operating system ("central metabolism"), one for the programs ("bio-bin", see [[]]) and one for the databases ("bio-databases"). These images are public and free to download and use, as long as your cloud project is located in North America. Making use of the Google cloud API, type:
 
 `>gcloud compute images create central-metabolism --source-uri=gs://7bb/cloud_resources/central-metabolism-6.tar.gz`  
 `>gcloud compute images create bio-bin --source-uri=gs://7bb/cloud_resources/bio-bin-2.tar.gz`  
