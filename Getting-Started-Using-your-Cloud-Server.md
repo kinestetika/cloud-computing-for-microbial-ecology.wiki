@@ -22,7 +22,7 @@ In the web browser on your personal/work/local computer, navigate to `http://MY-
 
 3. **Configure `sra-toolkit` for rapid access to the short read archive on gcloud**. See also [this background info](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/).
 
-`cloud>vdb-config -i` (and follow instructions [here](https://github.com/ncbi/sra-tools/wiki/03.-Quick-Toolkit-Configuration)
+`cloud>vdb-config -i` (and follow instructions [here](https://github.com/ncbi/sra-tools/wiki/03.-Quick-Toolkit-Configuration))
 
 4. If you would like to use **python programs**, you need to activate the python virtual environment:
 
