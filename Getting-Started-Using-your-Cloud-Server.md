@@ -34,4 +34,24 @@ When you're done you can deactivate the environment by typing `deactivate`.
 
 `cloud>conda activate antismash` (and when you're done `conda deactivate`).
 
-6. **Move your data to your server**. 
+6. **Move your data to your server**. You may want to add a hard drive to your server for your data first...  on your home/work/local computer type, to create a fast disk named `data`, type:
+
+`>gcloud compute disks create data --size 500 --type pd-ssd`  
+`>gcloud compute instances attach-disk MY-SERVER-NAME --disk data`
+
+And continue on your server, check out if the disk has actually been attached, and then partition and format it. Assuming the new disk has been added as`/dev/sdd`:
+
+`cloud>lsblk`  
+`cloud>sudo cfdisk /dev/sdd` (create a new `gpt` partition table with one partition, write table and quit)  
+`cloud>sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/sdd1`
+
+Mount the new disk:
+
+`cloud>mkdir ~/data`
+`cloud>sudo mount -o discard,defaults /dev/sdd1 YOUR-HOME-FOLDER/data`
+
+Now you can use `scp` to zap your data over. It saves a lot of time to first gzip your data files before transferring. From the computer or server that contains your data:
+
+`>scp -i ~/.ssh/SSH-KEY-FILE -o UserKnownHostsFile=/dev/null MY-DATA-FILE.gz MY-GCLOUD-USERNAME@34.71.43.181:data`
+
+**Tip**: For gzipping and gunzipping your data, use `pigz` instead of `gzip`, man page [here](https://linux.die.net/man/1/pigz). This is much faster.
