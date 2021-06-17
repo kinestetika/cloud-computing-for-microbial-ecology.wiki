@@ -8,7 +8,7 @@ You can start your own bioinformatics cloud server using images from this projec
 `>gcloud compute images create bio-bin --source-uri=gs://7bb/cloud_resources/bio-bin-2.tar.gz`  
 `>gcloud compute images create bio-databases --source-uri=gs://7bb/cloud_resources/bio-databases-2.tar.gz`
 
-2. **Create the hard-drives from two of the images**. You need to create hard-drives for `bio-bin` and `bio-databases`. For the operating system, a disk will be created automatically when you create the actual compute. You can find MY-PROJECT-ID on your dashboard at [cloud.google.com](http://cloud.google.com).
+2. **Create the hard-drives from two of the images**. You need to create hard-drives for `bio-bin` and `bio-databases`. For the operating system, a disk will be created automatically when you create the actual compute. You can find MY-PROJECT-ID on your dashboard at [cloud.google.com](http://cloud.google.com). It consists of your project's name, followed by a dash and some digits.
 
 `>gcloud compute disks create bio-bin --image=bio-bin --image-project=MY-PROJECT-ID –type=pd-standard`  
 `>gcloud compute disks create bio-databases --image=bio-databases --image-project=MY-PROJECT-ID –type=pd-standard`
