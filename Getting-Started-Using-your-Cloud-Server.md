@@ -1,4 +1,4 @@
-This tutorial assumes you have completed [[Firing up your own Cloud Server]].
+This tutorial assumes you have completed [[Firing up your own Cloud Server]], including logging in using **ssh**.
 
 ## Cookbook
 
