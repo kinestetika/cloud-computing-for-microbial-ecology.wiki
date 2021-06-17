@@ -1,4 +1,4 @@
-You can start your own bioinformatics cloud server using images from this project's open-access storage on gcloud. This section assumes you have completed [[Getting started on Gcloud]].
+You can start your own bioinformatics cloud server using images from this project's open-access storage on gcloud. This section assumes you have completed [[Getting started with Google Cloud]].
 
 ## Retrieving ready-to-use images from gcloud storage
 
