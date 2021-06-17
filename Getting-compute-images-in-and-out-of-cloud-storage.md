@@ -1,6 +1,6 @@
 Instead of following the many steps to create your own compute instances, you can also obtain ready-to-use, working images from my public storage on gcloud.
 
-## Retrieving images from gcloud
+## Retrieving ready-to-use images from gcloud storage
 
 1. **Retrieve the images from cloud storage**. You need three disk-images, one for the operating system ("central metabolism"), one for the programs ("bio-bin") and one for the databases ("bio-databases"). These images are public and free to download and use, as long as your cloud project is located in North America. Making use of the Google cloud API, type:
 
