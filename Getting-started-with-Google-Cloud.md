@@ -26,4 +26,4 @@ Here, MY_GCLOUD_USERNAME may be something like "myname@gmail.com".
 
 `>gcloud compute firewall-rules create http --direction ingress --action allow --target-tags webserver --rules TCP:80`
  
-Now, you are reday to fire up your own cloud server, see [[Getting]]
+Now, you are reday to fire up your own cloud server, see [[Firing Up Your Own Cloud Server]]
