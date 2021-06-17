@@ -1,4 +1,4 @@
-Instead of following the many steps to create your own compute instances, you can also obtain ready-to-use, working images from my public storage on gcloud.
+You can start your own bioinformatics cloud server using images from this project's open-access storage on gcloud. This section assumes you have completed [[Getting started on Gcloud]].
 
 ## Retrieving ready-to-use images from gcloud storage
 
