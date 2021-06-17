@@ -15,9 +15,12 @@ If you would like to learn how to create those images yourself, check out the pa
 `>gcloud compute disks create bio-bin --image=bio-bin --image-project=MY-PROJECT-ID –type=pd-standard`  
 `>gcloud compute disks create bio-databases --image=bio-databases --image-project=MY-PROJECT-ID –type=pd-standard`
 
-3. **Create the compute**. You can choose the machine type (`e2-standard-16`) in the line below according to your needs.
+3. **Create the compute**. You can choose the machine type (`e2-standard-16`) in the line below according to your needs. You can find a list of available machine types [here](https://cloud.google.com/compute/docs/machine-types). Unfortunately, Google limits the amount of resources you can use. I have not yet figured out how to obtain a machine with >16 threads. Fortunately, `e2-standard-16` or `n1-standard-16` are still sufficient for Illumina nextseq scale data. As many steps in bio-informatics are limited by reading and writing hard disks, what you could do is add a very fast local state drive (`--local-ssd'), as in the command below. This is the drive you can use to upload your data.
+This hard drive is 350 Gb and will make sure all your read quality control and read mapping operations will proceed at top speed, despite the availability of limited threads.
 
-`>gcloud compute instances create central-metabolism-revived --image-project=MY-PROJECT-ID --image central-metabolism --machine-type e2-standard-16 --tags=webserver --disk=name=bio-bin,auto-delete=no --disk=name=bio-databases,auto-delete=no`  
+`>gcloud compute instances create central-metabolism --image-project=MY-PROJECT-ID --image central-metabolism --machine-type e2-standard-16 --tags=webserver --disk=name=bio-bin,auto-delete=no --disk=name=bio-databases,auto-delete=no --local-ssd`  
+
+**Be careful: All data on a local ssd will be lost after you terminate your server, so make sure to transfer it to a persistent disk when you're done.**
 
 4. **Login to your compute with ssh**. Note that when you create your compute in the previous command, gcloud will provide you with EXTERNAL-EMAIL-ADDRESS, the external IP address of your cloud server. MY-GCLOUD-USERNAME is based on your gmail address. If your gmail address is "name@gmail.com", MY-GCLOUD-USERNAME is "name_gmail_com".
 
