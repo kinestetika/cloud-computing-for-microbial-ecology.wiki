@@ -1,3 +1,5 @@
+This tutorial assumes you have completed [[Firing up your own Cloud Server]].
+
 ## Cookbook
 
 1. **Prepare the shell/bash environment**. First, make sure the programs and databases are available at `/bio/bin` and `/bio/databases`:
