@@ -10,3 +10,16 @@ Following instructions [here](https://docs.computecanada.ca/wiki/Cloud_Quick_Sta
 
 `>ssh -i .ssh/ccc_cloud ubuntu@PUBLIC-IP-ADDRESS`
 
+Unfortunately, Compute Canada lacks an arch linux image. To create one, follow instructions [here](https://wiki.archlinux.org/title/Arch_Linux_on_a_VPS#Official_Arch_Linux_cloud_image), with the latest arch cloud image located [here](https://mirror.pkgbuild.com/images/latest/). First you use the dashboard to create a new 10 Gb volume on Compute Canada Cloud, and attach it to the running Ubuntu instance. It will appear as `/dev/vdc`. Then: 
+
+`ubuntu>lsblk`  
+`ubuntu>curl -O https://mirror.pkgbuild.com/images/latest/Arch-Linux-x86_64-cloudimg-20210619.26314.qcow2`  (with the current URL copied from above) 
+`ubuntu>sudo apt-get update`  
+`ubuntu>sudo apt-get install qemu-utils`  
+`ubuntu>sudo qemu-img convert -f qcow2 -O raw Arch-Linux-x86_64-cloudimg-20210619.26314.qcow2 /dev/vdc`  
+
+Next, mount `/dev/vdc2` and you will find the typical contents of an arch linux operating system. Unmount, detach the volume from the image, edit it to set it to bootable. Fire up a new instance from the volume. You can now access it via ssh from your Ubuntu image, to make sure it is working well. First you need to copy over your ssh key file from your home/office/local computer.
+
+`>scp -i .ssh/ccc_cloud .ssh/ccc_cloud ubuntu@PUBLIC-IP-ADDRESS:~` 
+`ubuntu>ssh -i ccc_cloud arch@INTERNAL-IP-ADDRESS-ARCH-INSTANCE`
+
