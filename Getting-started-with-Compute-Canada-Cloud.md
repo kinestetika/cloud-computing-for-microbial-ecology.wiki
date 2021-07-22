@@ -18,10 +18,64 @@ Unfortunately, Compute Canada lacks an arch linux image. To create one, follow i
 `ubuntu>sudo apt-get install qemu-utils`  
 `ubuntu>sudo qemu-img convert -f qcow2 -O raw Arch-Linux-x86_64-cloudimg-20210619.26314.qcow2 /dev/vdc`  
 
-Next, mount `/dev/vdc2` and you will find the typical contents of an arch linux operating system. Unmount, detach the volume from the image using the dashboard, edit it to set it to "bootable". Use the dashboard to fire up a new instance from the newly created volume. You can now access it via ssh from your Ubuntu image, to make sure it is working well. First you need to copy over your ssh key file from your home/office/local computer:
+Next, mount `/dev/vdc2` and you will find the typical contents of an arch linux operating system. Unmount, detach the volume from the image using the dashboard, edit it to set it to "bootable". Use the dashboard to fire up a new instance from the newly created volume - I called it `test-arch`. You can now access `test-arch` via ssh from your Ubuntu image, to make sure it is working well. First you need to copy over your ssh key file from your home/office/local computer:
 
 `>scp -i .ssh/ccc_cloud .ssh/ccc_cloud ubuntu@PUBLIC-IP-ADDRESS:~` 
 `ubuntu>ssh -i ccc_cloud arch@INTERNAL-IP-ADDRESS-ARCH-INSTANCE`
 
-If all goes well, you find yourself at `arch>`.
+If all goes well, you find yourself at `arch>`. You can now delete/terminate the Ubuntu instance, associate your public IP address to the arch linux instance and login to the arch linux instance from your home/work/local computer:
 
+`>ssh -i .ssh/ccc_cloud -o UserKnownHostsFile=/dev/null arch@PUBLIC-IP-ADDRESS`  
+
+Next, update arch and add the needed packages:
+
+`arch>pacman -Syu`  
+`arch>pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk graphviz xerces-c pigz git cpanminus glpk gnuplot qemu python-openstackclient libguestfs-tools apache`  
+
+I also wanted to download the images of `/bio/bin` and `/bio/databases` from my Google Cloud Storage bucket, so I needed to install google-cloud sdk:
+
+`arch>mkdir AUR; cd AUR`  
+`arch>git clone https://aur.archlinux.org/google-cloud-sdk.git`  
+`arch>makepkg`  
+`arch>ls; sudo pacman -U google-cloud-sdk-348.0.0-1-x86_64.pkg.tar.zst` (or whatever the current version is)  
+`arch>cd /mnt`  
+`arch>gsutil cp gs://7bb/cloud_resources/bio-bin-2.tar.gz .`  
+`arch>gsutil cp gs://7bb/cloud_resources/bio-databases-2.tar.gz .`  
+
+Then I unzipped and untarred these files and wrote them, created a volume for them and wrote the images to the volumes. For this I used the `openstack` commands, as explained [here](https://docs.computecanada.ca/wiki/OpenStack_Command_Line_Clients).
+
+`arch>openstack volume create --size 40 bio-bin`  
+`arch>openstack server add volume test-arch bio-bin` (it becomes visible as /dev/vdc)   
+`arch>openstack volume create --size 200 bio-databases`  
+`arch>openstack server add volume test-arch bio-databases` (it becomes visible as /dev/vdd)  
+`arch>sudo qemu-img convert -f raw -O raw bio-bin-2.raw /dev/vdc`  
+`arch>sudo qemu-img convert -f raw -O raw bio-databases-2.raw /dev/vdd`  
+
+Then, I mounted these volumes at their desired mountpoints and updated fstab for future ease of use:
+
+`arch>sudo mkdir /bio`  
+`arch>sudo mkdir /bio/bin`  
+`arch>sudo mkdir /bio/databases`  		
+`arch>sudo mount -o discard,defaults /dev/vdd1 /bio/databases`  
+`arch>sudo mount -o discard,defaults /dev/vdc1 /bio/bin`  
+`arch>ls -l /dev/disk/by-uuid/`  
+`arch>sudo nano /etc/fstab`
+
+After edits, fstab looks like this:
+
+...
+
+Finally, configure - as explained [here](https://docs.computecanada.ca/wiki/Creating_a_Webserver_on_CC-Cloud) - and start up the webserver:
+
+`arch>nano /etc/httpd/conf/httpd.conf`  
+`arch>mkdir ~/public_html`  
+`arch>systemctl start httpd.service`  
+`arch>systemctl enable httpd.service`  
+
+Don't forget to add a new firewall rule to your security group using the dashboard - to enable http access to your server.
+
+Finally, stop the `test-arch` server and create an image for future use, using openstack on your home/work/local computer:
+
+`>openstack image create --disk-format qcow2 --min-disk 10 --min-ram 4000 --volume arch-image --public --project-domain 7bb arch-linux`  
+
+As you can see, my image is public so you should be able to use it...
