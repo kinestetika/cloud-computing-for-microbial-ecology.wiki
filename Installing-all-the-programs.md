@@ -157,7 +157,7 @@ To install the dastool R libraries (note that download link may change if a newe
 
 7. **Perl programs.** Perl programs are scripts that do not need compilation during install. From our list, the following programs include perl scripts:
 
->[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [metaamp](https://github.com/xiaoli-dong/metaamp), [metaerg](https://github.com/xiaoli-dong/metaerg), [phyloflash](https://github.com/HRGV/phyloFlash/releases), [prokka](https://github.com/tseemann/prokka), [prothint](https://github.com/gatech-genemark/ProtHint), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [repatmodeller](http://www.repeatmasker.org/RepeatModeler/)
+>[ANIcalculator](https://ani.jgi.doe.gov/html/anicalculator.php), [metaamp](https://github.com/xiaoli-dong/metaamp), [metaerg](https://github.com/xiaoli-dong/metaerg), [phyloflash](https://github.com/HRGV/phyloFlash/releases), [prokka](https://github.com/tseemann/prokka), [prothint](https://github.com/gatech-genemark/ProtHint), [repeatmasker](http://www.repeatmasker.org/RepeatMasker/), [repeatmodeller](http://www.repeatmasker.org/RepeatModeler/)
 
 Together, these programs need the following libraries:
 
@@ -176,8 +176,8 @@ Unfortunately, the two [Swissknife](http://swissknife.sourceforge.net/) modules 
 `cloud>wget https://sourceforge.net/projects/swissknife/files/latest/download`  
 `cloud>tar -zxf download`  
 `cloud>cd swissknife_1.80`  
-`cloud>perl Makefile.PL`
-`cloud>cp lib/SWISS /bio/bin/perl/lib/perl5`
+`cloud>perl Makefile.PL`  
+`cloud>cp -r lib/SWISS /bio/bin/perl/lib/perl5`
 
 To let Perl know where it can find its libraries, we can use an environment variable:
 
