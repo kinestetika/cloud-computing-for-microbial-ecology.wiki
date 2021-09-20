@@ -2,6 +2,10 @@ Installation of all the programs we need for microbial ecology is a lot of work 
 
 My hope is that we will be able to share the installed programs as a community resource, available to all in a public cloud storage bucket. This will make everybody's life easier and will improve reproducibility. What I'm sharing here, is my experience installing the programs listed at [[Scope-and-List-of-Programs]]. Hopefully, you will be able to use the outcome of this process and will not need to do this yourself.
 
+## Scripts for automated installation
+
+Note that this repository provides bash scripts ("create-bio-bin-..." that enable automated installation of programs, perl, python and R modules and generation of a profile file to add all programs to your path.  
+
 ## Cookbook
 
 1. **Considerations and design choices of the installation.** Programs come in different kinds - (a) compiled programs (b) python programs (c) R programs (d) perl programs (e) java programs. For flexibility, it is best to keep all the programs and their libraries separate from the operating system - but outside user directories. We'll install everything on a separate disk, which we'll mount at `/bio/bin`. This means we'll need to make use of $PATH, to make sure the operating system is able to find our programs. To keep the diskspace limited (we need to pay for the space we use, long-term), I'm avoiding [bioconda](https://bioconda.github.io/user/install.html#install-conda), but for programs with outdated dependencies, it can be necessary. Generally, programs provide instructions on how to install them on their website. Also, these websites will indicate what other programs they need installed to run - "dependencies". The [[Scope-and-List-of-Programs]] includes all dependencies - libraries needed are listed here, or already installed as packages on the arch linux compute instance. After installing everything, my `/bio/bin` folder looks like this (list created with `du -d 1 -c -h /bio/bin`):
