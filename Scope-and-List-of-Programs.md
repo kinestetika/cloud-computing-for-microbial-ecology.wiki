@@ -20,7 +20,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 ### analysis
 
 * [checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm) 4.9.2
-* [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html) 1.5
+* [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html) 1.6
 * [fastani](https://github.com/ParBLiSS/FastANI) 1.32
 * [anicalculator](https://ani.jgi.doe.gov/html/anicalculator.php) 0.3
 * [mash](https://github.com/marbl/Mash) 2.3
@@ -43,7 +43,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 ### assembly
 
 * [megahit](https://github.com/voutcn/megahit) 1.2.9
-* [spades](https://github.com/ablab/spades#sec2.1) 3.15.2
+* [spades](https://github.com/ablab/spades#sec2.1) 3.15.3
 * [idba](https://github.com/loneknightpy/idba) 1.1.3
 * [crass](https://github.com/ctSkennerton/crass) 1.0.1
 
@@ -53,7 +53,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [fraggenescan](https://sourceforge.net/projects/fraggenescan/files/latest/download) 1.31
 * [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/) 2.12.1
 * [concoct](https://github.com/BinPro/CONCOCT) 1.1.0
-* [vamb](https://github.com/RasmussenLab/vamb) 3.0.2
+* [vamb](https://github.com/RasmussenLab/vamb) 3.0.3
 * [dastool](https://github.com/cmks/DAS_Tool) 1.1.2
 * [eukrep](https://github.com/patrickwest/EukRep) 0.6.6
 * [virsorter](https://github.com/jiarong/VirSorter2) 2.2.2
@@ -61,15 +61,15 @@ This aim is to facilitate the core workflows for microbial ecology data:
 ### fastq
 
 * [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) 0.11.9
-* [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software) 2.11.0
+* [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software) 2.11.1
 
 ### map
 
-* [bbmap](https://sourceforge.net/projects/bbmap/) 38.9
+* [bbmap](https://sourceforge.net/projects/bbmap/) 38.91
 * [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/) 1.3.0
-* [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) 2.4.2
-* [samtools](https://www.htslib.org/download/) 1.12
-* [bcftools](https://www.htslib.org/download/) 1.212
+* [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) 2.4.4
+* [samtools](https://www.htslib.org/download/) 1.13
+* [bcftools](https://www.htslib.org/download/) 1.13
 
 ### nanopore
 
@@ -90,10 +90,10 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 * [phyloflash](https://github.com/HRGV/phyloFlash/releases) 3.4
 * [rrnafinder](https://github.com/xiaoli-dong/rRNAFinder) 1.1.0
-* [vsearch](https://github.com/torognes/vsearch) 2.17.0
+* [vsearch](https://github.com/torognes/vsearch) 2.18.0
 * [uchime](https://drive5.com/uchime/uchime_download.html) 4.2.40
 * [dada2](https://benjjneb.github.io/dada2/index.html) 1.18
-* [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2) 1.45.2
+* [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2) 1.46.1
 * [metaamp](https://github.com/xiaoli-dong/metaamp) 2
 * [cutadapt](https://cutadapt.readthedocs.io/en/stable/) 3.4
 
