@@ -52,7 +52,7 @@ Note that for the following, filenames may change with new releases of checkm an
 `cloud>rm checkm_data_2015_01_16.tar.gz`
 
 `cloud>cd /bio/databases/gtdb`  
-`cloud>wget https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_data.tar.g`  
+`cloud>wget https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_data.tar.gz`  
 `cloud>tar -zxf gtdbtk_data.tar.gz`  
 `cloud>rm gtdbtk_data.tar.gz`  
 `cloud>export GTDBTK_DATA_PATH=/bio/databases/gtdb/release202/`
