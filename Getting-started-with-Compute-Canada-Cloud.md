@@ -42,7 +42,9 @@ I also wanted to download the images of `/bio/bin` and `/bio/databases` from my 
 `arch>gsutil cp gs://7bb/cloud_resources/bio-bin-2.tar.gz .`  
 `arch>gsutil cp gs://7bb/cloud_resources/bio-databases-2.tar.gz .`  
 
-Then I unzipped and untarred these files and wrote them, created a volume for them and wrote the images to the volumes. For this I used the `openstack` commands, as explained [here](https://docs.computecanada.ca/wiki/OpenStack_Command_Line_Clients).
+Then I unzipped and untarred these files and wrote them, created a volume for them and wrote the images to the volumes. 
+
+For this I used the `openstack` commands, as explained [here](https://docs.computecanada.ca/wiki/OpenStack_Command_Line_Clients). Note that I first copied the def-mstrous-dev-openrc.sh file to the arch image/instance, to be able to run these commands from the image.
 
 `arch>openstack volume create --size 40 bio-bin`  
 `arch>openstack server add volume test-arch bio-bin` (it becomes visible as /dev/vdc)   
