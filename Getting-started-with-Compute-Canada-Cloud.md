@@ -67,6 +67,8 @@ After edits, fstab looks like this:
 
 ...
 
+To install all programs and databases from scratch, you can use the installation bash scripts in this github project, which will install all the programs for you.
+
 Finally, configure - as explained [here](https://docs.computecanada.ca/wiki/Creating_a_Webserver_on_CC-Cloud) - and start up the webserver:
 
 `arch>nano /etc/httpd/conf/httpd.conf`  
