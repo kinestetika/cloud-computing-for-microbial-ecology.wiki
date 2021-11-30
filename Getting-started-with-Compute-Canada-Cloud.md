@@ -20,7 +20,7 @@ Unfortunately, Compute Canada lacks an arch linux image. To create one, follow i
 
 Next, mount `/dev/vdc2` and you will find the typical contents of an arch linux operating system. Unmount, detach the volume from the image using the dashboard, edit it to set it to "bootable". Use the dashboard to fire up a new instance from the newly created volume - I called it `test-arch`. You can now access `test-arch` via ssh from your Ubuntu image, to make sure it is working well. First you need to copy over your ssh key file from your home/office/local computer:
 
-`>scp -i .ssh/ccc_cloud .ssh/ccc_cloud ubuntu@PUBLIC-IP-ADDRESS:~` 
+`>scp -i .ssh/ccc_cloud .ssh/ccc_cloud ubuntu@PUBLIC-IP-ADDRESS:~`  
 `ubuntu>ssh -i ccc_cloud arch@INTERNAL-IP-ADDRESS-ARCH-INSTANCE`
 
 If all goes well, you find yourself at `arch>`. You can now delete/terminate the Ubuntu instance, associate your public IP address to the arch linux instance and login to the arch linux instance from your home/work/local computer:
