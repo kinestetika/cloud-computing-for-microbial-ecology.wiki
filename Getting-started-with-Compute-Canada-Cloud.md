@@ -57,7 +57,7 @@ Then, I mounted these volumes at their desired mountpoints and updated fstab for
 
 `arch>sudo mkdir /bio`  
 `arch>sudo mkdir /bio/bin`  
-`arch>sudo mkdir /bio/databases`  		
+`arch>sudo mkdir /bio/databases`  
 `arch>sudo mount -o discard,defaults /dev/vdd1 /bio/databases`  
 `arch>sudo mount -o discard,defaults /dev/vdc1 /bio/bin`  
 `arch>ls -l /dev/disk/by-uuid/`  
