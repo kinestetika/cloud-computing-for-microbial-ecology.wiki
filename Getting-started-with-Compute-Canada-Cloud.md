@@ -29,8 +29,8 @@ If all goes well, you find yourself at `arch>`. You can now delete/terminate the
 
 Next, update arch and add the needed packages:
 
-`arch>pacman -Syu`  
-`arch>pacman -S base-devel nano python tk curl r jre-openjdk ruby cuda cairo pango python-pip python-virtualenv zip unzip gsl jdk-openjdk graphviz xerces-c pigz git cpanminus glpk gnuplot qemu python-openstackclient libguestfs-tools apache`  
+`arch>sudo pacman -Syu`  
+`arch>sudo pacman -S base-devel rsync git wget python-pip python-virtualenv unzip zip cpanminus fig2dev gnuplot graphviz xerces-c pigz r tk ruby gawk ncurses python-h5py nano python jre-openjdk ruby cairo pango gsl jdk-openjdk glpk qemu python-openstackclient libguestfs apache`  
 
 I also wanted to download the images of `/bio/bin` and `/bio/databases` from my Google Cloud Storage bucket, so I needed to install google-cloud sdk:
 
