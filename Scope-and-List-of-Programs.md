@@ -38,7 +38,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [prokka](https://github.com/tseemann/prokka) 1.14.5
 * [metaerg](https://github.com/xiaoli-dong/metaerg) 1.2.3
 * [prothint](https://github.com/gatech-genemark/ProtHint) 2.6.0
-* [antismash](https://docs.antismash.secondarymetabolites.org/install/) 5.1.1
+* [antismash](https://docs.antismash.secondarymetabolites.org/install/) 6.0.1
 
 ### assembly
 
