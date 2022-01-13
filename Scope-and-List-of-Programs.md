@@ -21,7 +21,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 * [checkm](https://github.com/Ecogenomics/CheckM/wiki/Installation#how-to-install-checkm) 4.9.2
 * [gtdbtk](https://ecogenomics.github.io/GTDBTk/installing/index.html) 1.7
-* [fastani](https://github.com/ParBLiSS/FastANI) 1.32
+* [fastani](https://github.com/ParBLiSS/FastANI) 1.33
 * [anicalculator](https://ani.jgi.doe.gov/html/anicalculator.php) 0.3
 * [mash](https://github.com/marbl/Mash) 2.3
 * [mummer](https://github.com/mummer4/mummer) 4.0.0
