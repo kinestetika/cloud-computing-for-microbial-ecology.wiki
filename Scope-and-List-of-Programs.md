@@ -104,6 +104,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [diamond](https://github.com/bbuchfink/diamond) 2.0.14
 * [hmmer](http://hmmer.org/download.html) 3.3.2 and 2.3.2
 * [usearch](https://drive5.com/usearch/download.html) 11.0.667
+* [infernal](http://eddylab.org/infernal/) 1.1.4
 
 ### trees
 
