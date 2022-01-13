@@ -74,7 +74,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 ### nanopore
 
 * guppy 4.5.4
-* [flye](https://github.com/fenderglass/Flye/) 2.8.3
+* [flye](https://github.com/fenderglass/Flye/) 2.9
 
 ### repeats
 
