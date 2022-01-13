@@ -94,7 +94,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [vsearch](https://github.com/torognes/vsearch) 2.21.0
 * [uchime](https://drive5.com/uchime/uchime_download.html) 4.2.40
 * [dada2](https://benjjneb.github.io/dada2/index.html) 1.18
-* [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2) 1.46.1
+* [mothur](https://github.com/mothur/mothur) 1.46.1
 * [metaamp](https://github.com/xiaoli-dong/metaamp) 2
 * [cutadapt](https://cutadapt.readthedocs.io/en/stable/) 3.4
 
