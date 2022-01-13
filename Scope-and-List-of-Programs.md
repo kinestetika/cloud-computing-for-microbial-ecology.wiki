@@ -26,7 +26,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [mash](https://github.com/marbl/Mash) 2.3
 * [mummer](https://github.com/mummer4/mummer) 4.0.0
 * [irep](https://github.com/christophertbrown/iRep) 1.10
-* [drep](https://drep.readthedocs.io/en/latest/installation.html) 3.2
+* [drep](https://drep.readthedocs.io/en/latest/installation.html) 3.2.1
 * [instrain](https://github.com/MrOlm/instrain) 1.3.1
 * [minpath](https://github.com/mgtools/MinPath) 1.5
 
