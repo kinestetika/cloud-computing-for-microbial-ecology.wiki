@@ -13,7 +13,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 ### alignment
 
 * [muscle](https://drive5.com/muscle5/) 3.8.31
-* [mafft](https://mafft.cbrc.jp/alignment/software/) 7.475
+* [mafft](https://mafft.cbrc.jp/alignment/software/) 7.490
 * [clustalo](http://www.clustal.org/omega/) 1.2.4
 * [gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html) 0.91b
 
