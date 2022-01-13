@@ -96,7 +96,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [dada2](https://benjjneb.github.io/dada2/index.html) 1.18
 * [mothur](https://github.com/mothur/mothur) 1.46.1
 * [metaamp](https://github.com/xiaoli-dong/metaamp) 2
-* [cutadapt](https://cutadapt.readthedocs.io/en/stable/) 3.4
+* [cutadapt](https://cutadapt.readthedocs.io/en/stable/) 3.5
 
 ### search
 
