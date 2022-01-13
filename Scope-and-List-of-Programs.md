@@ -116,5 +116,4 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 * [pullseq](https://github.com/bcthomas/pullseq) 1.0.2
 * [bedtools](https://github.com/arq5x/bedtools2) 2.30.0
-* [mcl](https://aur.archlinux.org/packages/mcl/) 14.137.1
 * [cdhit](https://github.com/weizhongli/cdhit) 4.8.1
