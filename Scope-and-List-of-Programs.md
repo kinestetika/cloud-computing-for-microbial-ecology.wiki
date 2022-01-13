@@ -69,7 +69,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/) 1.3.1
 * [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) 2.4.4
 * [samtools](https://www.htslib.org/download/) 1.14
-* [bcftools](https://www.htslib.org/download/) 1.13
+* [bcftools](https://www.htslib.org/download/) 1.14
 
 ### nanopore
 
