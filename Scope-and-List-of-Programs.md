@@ -65,7 +65,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 ### map
 
-* [bbmap](https://sourceforge.net/projects/bbmap/) 38.91
+* [bbmap](https://sourceforge.net/projects/bbmap/) 38.95
 * [bowtie](https://sourceforge.net/projects/bowtie-bio/files/bowtie/1.3.0/) 1.3.0
 * [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) 2.4.4
 * [samtools](https://www.htslib.org/download/) 1.13
