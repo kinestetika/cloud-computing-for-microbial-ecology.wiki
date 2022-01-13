@@ -91,7 +91,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 * [phyloflash](https://github.com/HRGV/phyloFlash/releases) 3.4
 * [rrnafinder](https://github.com/xiaoli-dong/rRNAFinder) 1.1.0
-* [vsearch](https://github.com/torognes/vsearch) 2.18.0
+* [vsearch](https://github.com/torognes/vsearch) 2.21.0
 * [uchime](https://drive5.com/uchime/uchime_download.html) 4.2.40
 * [dada2](https://benjjneb.github.io/dada2/index.html) 1.18
 * [mothur](https://github.com/mothur/mothur/releases/tag/v1.45.2) 1.46.1
