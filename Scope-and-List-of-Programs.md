@@ -83,8 +83,9 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [genometools](http://genometools.org/pub/) 1.6.2
 * [minced](https://github.com/ctSkennerton/minced) 0.4.2
 * [repeatmasker](http://www.repeatmasker.org/RepeatMasker/) 4.1.2
-* [recon](http://www.repeatmasker.org/RepeatModeler/) 1.08
-* [repeatmodeler](http://www.repeatmasker.org/RepeatModeler/) 2.02a
+* [rmblast](http://www.repeatmasker.org/RepeatMasker/) 2.11.0
+* ([recon](http://www.repeatmasker.org/RepeatModeler/) 1.08)
+* ([repeatmodeler](http://www.repeatmasker.org/RepeatModeler/) 2.02a)
 
 ### ribosomal
 
