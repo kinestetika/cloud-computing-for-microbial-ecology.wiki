@@ -56,7 +56,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [vamb](https://github.com/RasmussenLab/vamb) 3.0.3
 * [dastool](https://github.com/cmks/DAS_Tool) 1.1.3
 * [eukrep](https://github.com/patrickwest/EukRep) 0.6.6
-* [virsorter](https://github.com/jiarong/VirSorter2) 2.2.2
+* [virsorter](https://github.com/jiarong/VirSorter2) 2.2.3
 
 ### fastq
 
