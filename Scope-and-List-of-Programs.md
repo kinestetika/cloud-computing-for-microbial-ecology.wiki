@@ -80,7 +80,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 * [tandem repeat finder](http://tandem.bu.edu/trf/trf.html) 4.0.9
 * [repeatscout](https://github.com/mmcco/RepeatScout) 1.0.6
-* [genometools](http://genometools.org/pub/) 1.6.1
+* [genometools](http://genometools.org/pub/) 1.6.2
 * [minced](https://github.com/ctSkennerton/minced) 0.4.2
 * [repeatmasker](http://www.repeatmasker.org/RepeatMasker/) 4.1.2
 * [recon](http://www.repeatmasker.org/RepeatModeler/) 1.08
