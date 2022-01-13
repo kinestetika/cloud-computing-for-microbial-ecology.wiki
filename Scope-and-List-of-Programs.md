@@ -61,7 +61,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 ### fastq
 
 * [fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) 0.11.9
-* [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software) 2.11.1
+* [sratoolkit](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software) 2.11.3
 
 ### map
 
