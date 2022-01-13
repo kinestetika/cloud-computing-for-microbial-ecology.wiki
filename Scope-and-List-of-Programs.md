@@ -89,7 +89,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 
 ### ribosomal
 
-* [phyloflash](https://github.com/HRGV/phyloFlash/releases) 3.4
+* [phyloflash](https://github.com/HRGV/phyloFlash/releases) 3.4.1
 * [rrnafinder](https://github.com/xiaoli-dong/rRNAFinder) 1.1.0
 * [vsearch](https://github.com/torognes/vsearch) 2.18.0
 * [uchime](https://drive5.com/uchime/uchime_download.html) 4.2.40
