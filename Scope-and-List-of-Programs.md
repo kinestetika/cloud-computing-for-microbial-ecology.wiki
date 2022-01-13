@@ -54,7 +54,7 @@ This aim is to facilitate the core workflows for microbial ecology data:
 * [metabat](https://bitbucket.org/berkeleylab/metabat/downloads/) 2.12.1
 * [concoct](https://github.com/BinPro/CONCOCT) 1.1.0
 * [vamb](https://github.com/RasmussenLab/vamb) 3.0.3
-* [dastool](https://github.com/cmks/DAS_Tool) 1.1.2
+* [dastool](https://github.com/cmks/DAS_Tool) 1.1.3
 * [eukrep](https://github.com/patrickwest/EukRep) 0.6.6
 * [virsorter](https://github.com/jiarong/VirSorter2) 2.2.2
 
