@@ -10,7 +10,7 @@ Following instructions [here](https://docs.computecanada.ca/wiki/Cloud_Quick_Sta
 
 `>ssh -i .ssh/ccc_cloud ubuntu@PUBLIC-IP-ADDRESS`
 
-Unfortunately, Compute Canada lacks an arch linux image. To create one, follow instructions [here](https://wiki.archlinux.org/title/Arch_Linux_on_a_VPS#Official_Arch_Linux_cloud_image) and [here](https://gitlab.archlinux.org/archlinux/arch-boxes), with the latest arch cloud image located [here](https://mirror.pkgbuild.com/images/latest/). First, use the dashboard to create a new 10 Gb volume on Compute Canada Cloud, and attach it to the running Ubuntu instance. It will appear as `/dev/vdc`. Then: 
+Unfortunately, Compute Canada lacks an arch linux image. To create one, follow instructions [here](https://wiki.archlinux.org/title/Arch_Linux_on_a_VPS#Official_Arch_Linux_cloud_image) and [here](https://gitlab.archlinux.org/archlinux/arch-boxes), with the latest arch cloud image located [here](https://mirror.pkgbuild.com/images/latest/). First, use the dashboard to create a new 20 Gb volume on Compute Canada Cloud, and attach it to the running Ubuntu instance. It will appear as `/dev/vdc`. Then: 
 
 `ubuntu>lsblk`  
 `ubuntu>curl -O https://mirror.pkgbuild.com/images/latest/Arch-Linux-x86_64-cloudimg-20210619.26314.qcow2`  (with the current URL copied from above)  
