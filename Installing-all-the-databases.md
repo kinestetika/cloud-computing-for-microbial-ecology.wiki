@@ -1,6 +1,6 @@
-1. **Create the disk**. For the databases we need considerable space, so we create a new disk of 200 Gb and attach it to our compute:
+1. **Create the disk**. For the databases we need considerable space, so we create a new disk of 300 Gb and attach it to our compute:
 
-`gcloud compute disks create bio-databases --size 200 --type pd-standard`  
+`gcloud compute disks create bio-databases --size 300 --type pd-standard`  
 `gcloud compute instances attach-disk COMPUTE_NAME --disk bio-databases`  
 
 Via ssh, on our compute, we format, partition and mount the disk (`/dev/sdc` in the examples below):
